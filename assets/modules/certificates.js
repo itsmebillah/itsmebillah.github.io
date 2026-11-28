@@ -12,14 +12,14 @@
                     <div class="glass rounded-3xl overflow-hidden group border border-white/5 hover:border-orange-500/40 transition duration-300">
                         <div class="relative h-48 overflow-hidden">
                             ${img ? `<img src="${escapeHtml(img)}" loading="lazy" decoding="async" width="400" height="192" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="${name} certificate from ${org}">` : '<div class="w-full h-full bg-white/5 flex items-center justify-center text-gray-500 text-xs">Certificate image unavailable</div>'}
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent flex flex-col justify-end p-4">
-                                <h3 class="text-white font-bold text-sm leading-snug">${name}</h3>
-                                <p class="text-gray-400 text-[11px] mt-0.5">${org}</p>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/70 to-transparent flex flex-col justify-end p-4">
+                                <h3 class="text-white font-bold text-sm leading-snug [text-shadow:0_1px_4px_rgba(0,0,0,0.95)]">${name}</h3>
+                                <p class="text-gray-300 text-[11px] mt-0.5 [text-shadow:0_1px_3px_rgba(0,0,0,0.9)]">${org}</p>
                             </div>
                         </div>
                         <div class="p-4 flex justify-between items-center bg-black/10 text-[11px]">
                             <span class="text-orange-400 font-medium">${date}</span>
-                            ${verify ? `<a href="${escapeHtml(verify)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 bg-orange-500/20 hover:bg-orange-500 text-orange-300 hover:text-white rounded-full transition"><i class="fas fa-external-link-alt mr-1"></i>Verify</a>`:''}
+                            ${verify ? `<a href="${escapeHtml(verify)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 bg-orange-500 hover:bg-orange-600 text-white rounded-full transition"><i class="fas fa-external-link-alt mr-1"></i>Verify</a>`:''}
                         </div>
                     </div>`;
             }).join('');

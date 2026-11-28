@@ -23,6 +23,18 @@
             document.getElementById('infoLocation').textContent = loc;
             document.getElementById('infoEmail').textContent = email;
             document.getElementById('infoPhone').textContent = phone;
+            // Keep the visible contact details in the Contact section in sync
+            // with the Profile sheet (same source as the About section).
+            const contactEmailLink = document.getElementById('contactEmailLink');
+            if (contactEmailLink && email) {
+                contactEmailLink.href = `mailto:${email}`;
+                contactEmailLink.textContent = email;
+            }
+            const contactPhoneLink = document.getElementById('contactPhoneLink');
+            if (contactPhoneLink && phone) {
+                contactPhoneLink.href = `https://wa.me/${String(phone).replace(/\D/g, '')}`;
+                contactPhoneLink.textContent = phone;
+            }
             const profileImage = document.getElementById('profileImage');
             const profileFallback = document.getElementById('profileImageFallback');
             const manualImage = sanitizeUrl(pic, { image: true, allowImageData: true });

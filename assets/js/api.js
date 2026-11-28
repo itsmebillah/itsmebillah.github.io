@@ -1,3 +1,28 @@
+        // Start the portfolio data request as soon as this script evaluates,
+        // in parallel with the HTML component loading, instead of waiting
+        // for every component partial to arrive first. loadDataPipelineStream()
+        // awaits this promise; if the early start fails it falls back to a
+        // normal fetch inside that function.
+        const portfolioDataRequest = (() => {
+            try {
+                const requestParams = new URLSearchParams({
+                    action: 'getAllData',
+                    clientId: typeof getPortfolioClientId === 'function' ? getPortfolioClientId() : 'anonymous'
+                });
+                const p = fetch(`${GAS_API_URL}?${requestParams.toString()}`);
+                // Prevent an unhandled-rejection warning if this promise is
+                // never awaited; awaiting it later still observes rejections.
+                p.catch(() => {});
+                return p;
+            } catch (error) {
+                return null;
+            }
+        })();
+
+        // Start the loader waiting-progress clock immediately, so the
+        // percentage visibly advances while the first data fetch is in flight.
+        if (typeof updatePortfolioLoader === 'function') updatePortfolioLoader();
+
         async function loadDataPipelineStream() {
             const cacheKey = 'portfolio_public_dto_v1';
             const applyPayload = payload => {
@@ -40,12 +65,23 @@
                 }
             };
 
+            // If a previous visit cached the payload, render it immediately so
+            // the page is usable while the fresh fetch is still in flight.
+            // The fresh response re-renders afterwards. This is what makes
+            // repeat visits fast even when the Apps Script backend is cold.
+            const cachedFirst = readLastKnownGood();
+            if (cachedFirst) {
+                try {
+                    applyPayload(cachedFirst.data);
+                    updatePortfolioLoader('apps');
+                    updatePortfolioLoader('sheets');
+                } catch (error) { /* fall through to the network fetch */ }
+            }
+
             try {
-                const requestParams = new URLSearchParams({
-                    action: 'getAllData',
-                    clientId: getPortfolioClientId()
-                });
-                const response = await fetch(`${GAS_API_URL}?${requestParams.toString()}`);
+                const response = portfolioDataRequest
+                    ? await portfolioDataRequest
+                    : await fetch(`${GAS_API_URL}?${new URLSearchParams({ action: 'getAllData', clientId: getPortfolioClientId() }).toString()}`);
                 if (!response.ok) throw new Error(`Portfolio API request failed with status ${response.status}`);
                 updatePortfolioLoader('apps');
                 let result = await response.json();
@@ -61,7 +97,7 @@
                 }
             } catch (error) {
                 console.error('Data pipeline stream sync failure:', error);
-                const cached = readLastKnownGood();
+                const cached = cachedFirst || readLastKnownGood();
                 if (cached) {
                     applyPayload(cached.data);
                     updatePortfolioLoader('apps');
