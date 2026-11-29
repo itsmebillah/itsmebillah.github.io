@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Email Follow-Up and Reply Review for Gmail | Md. Masum Billah</title>
+<meta name="description" content="Keep customer replies moving without giving up control of your inbox. One Google Sheet to prepare outreach, review drafts, and see which conversations need a person. $13 one-time.">
+<meta property="og:title" content="AI Email Follow-Up and Reply Review for Gmail">
+<meta property="og:description" content="One Google Sheet to prepare outreach, review drafts, and see which conversations need a person. $13 one-time.">
+<meta property="og:image" content="https://raw.githubusercontent.com/itsmebillah/AI-Email-Marketing-Reply-Automation-System/fa79a43ed0cacbf90f05ea0b73f705d36b32eb7b/assets/social-preview/ai-email-automation-social-preview.png">
+<meta property="og:url" content="https://itsmebillah.github.io/ai-email-demo/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --page-start: #f6f8f7;
+  --page-end: #e9efeb;
+  --text-primary: #172019;
+  --text-secondary: #46544a;
+  --text-muted: #68756c;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-strong: rgba(255, 255, 255, 0.94);
+  --line-soft: rgba(18, 37, 25, 0.09);
+  --line-strong: rgba(18, 37, 25, 0.17);
+  --shadow: rgba(28, 43, 33, 0.13);
+  --accent: #FF6B35;
+  --accent-2: #FF8B35;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-start: #0B1120;
+    --page-end: #1a202c;
+    --text-primary: #ffffff;
+    --text-secondary: #d1d5db;
+    --text-muted: #9ca3af;
+    --surface: rgba(255, 255, 255, 0.04);
+    --surface-strong: rgba(11, 17, 32, 0.94);
+    --line-soft: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --shadow: rgba(0, 0, 0, 0.35);
+  }
+}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background: linear-gradient(135deg, var(--page-start) 0%, var(--page-end) 100%); color: var(--text-primary); line-height: 1.6; }
+a { color: var(--accent); text-decoration: none; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; font-size: 15px; }
+.topbar .brand { font-weight: 700; color: var(--text-primary); }
+.topbar .brand span { background: linear-gradient(45deg, #FF6B35, #FF8B35, #FF6B9D); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.hero { text-align: center; padding: 48px 0 8px; }
+.eyebrow { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--line-strong); border-radius: 999px; padding: 6px 14px; margin-bottom: 20px; }
+h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
+.lede { font-size: 19px; color: var(--text-secondary); max-width: 640px; margin: 18px auto 0; }
+.cta-row { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 30px 0 10px; }
+.btn { display: inline-block; background: linear-gradient(45deg, #FF6B35, #FF8B35); color: #fff; font-weight: 700; font-size: 17px; padding: 14px 28px; border-radius: 12px; box-shadow: 0 10px 25px rgba(255, 107, 53, 0.25); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.btn:hover { transform: translateY(-2px) scale(1.02); }
+.price-note { font-size: 15px; color: var(--text-muted); }
+.hero-img { margin: 36px auto 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--line-soft); box-shadow: 0 18px 40px var(--shadow); }
+.hero-img img { display: block; width: 100%; height: auto; }
+section { padding: 56px 0 8px; }
+h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 8px; }
+.section-sub { color: var(--text-secondary); font-size: 17px; margin-bottom: 28px; max-width: 640px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.card { background: var(--surface); backdrop-filter: blur(12px); border: 1px solid var(--line-soft); border-radius: 16px; padding: 24px; }
+.card h3 { font-size: 18px; margin-bottom: 8px; }
+.card p { color: var(--text-secondary); font-size: 15px; }
+.steps { counter-reset: step; display: grid; gap: 14px; }
+.step { display: flex; gap: 16px; background: var(--surface); border: 1px solid var(--line-soft); border-radius: 16px; padding: 20px 22px; align-items: flex-start; }
+.step-num { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(45deg, #FF6B35, #FF8B35); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.step h3 { font-size: 17px; margin-bottom: 4px; }
+.step p { color: var(--text-secondary); font-size: 15px; }
+.checklist { list-style: none; display: grid; gap: 10px; }
+.checklist li { background: var(--surface); border: 1px solid var(--line-soft); border-radius: 12px; padding: 14px 18px; font-size: 16px; color: var(--text-secondary); }
+.checklist li strong { color: var(--text-primary); }
+.faq { display: grid; gap: 14px; }
+.faq-item { background: var(--surface); border: 1px solid var(--line-soft); border-radius: 16px; padding: 20px 22px; }
+.faq-item h3 { font-size: 17px; margin-bottom: 6px; }
+.faq-item p { color: var(--text-secondary); font-size: 15px; }
+.buy { text-align: center; background: var(--surface); border: 1px solid var(--line-soft); border-radius: 20px; padding: 44px 24px; margin: 56px 0 8px; }
+.buy .price { font-size: 52px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+.buy .price small { font-size: 18px; font-weight: 600; color: var(--text-muted); }
+.buy p { color: var(--text-secondary); max-width: 520px; margin: 14px auto 24px; }
+footer { text-align: center; color: var(--text-muted); font-size: 14px; padding: 48px 0 40px; }
+footer a { color: var(--text-secondary); }
+@media (max-width: 600px) {
+  .lede { font-size: 17px; }
+  section { padding: 40px 0 8px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="brand" href="https://itsmebillah.github.io/">Md. Masum <span>Billah</span></a>
+    <a href="https://itsmebillah.github.io/">Back to portfolio</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">AI Email Follow-Up and Reply Review for Gmail</span>
+      <h1>Keep customer replies moving without giving up control of your inbox.</h1>
+      <p class="lede">One Google Sheet to prepare outreach, review drafts, and see which conversations need a person. You spend less time checking email and can focus on the replies that need your judgment.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://www.agensi.io/skills/ai-email-follow-up-reply-review-for-gmail">Get it on Agensi</a>
+        <span class="price-note">$13 one-time</span>
+      </div>
+      <div class="hero-img">
+        <img src="https://raw.githubusercontent.com/itsmebillah/AI-Email-Marketing-Reply-Automation-System/fa79a43ed0cacbf90f05ea0b73f705d36b32eb7b/assets/social-preview/ai-email-automation-social-preview.png" alt="AI Email Automation: outreach, reply intelligence, and human review" width="1280" height="640">
+      </div>
+    </section>
+
+    <section>
+      <h2>What it does</h2>
+      <p class="section-sub">Follow-ups stop slipping through the cracks, and the replies that matter still reach a person.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Approve before it sends</h3>
+          <p>Start with a reusable template, personalize it from the lead row, and approve the draft in the Sheet before anything goes out.</p>
+        </div>
+        <div class="card">
+          <h3>Replies stay in the thread</h3>
+          <p>Turn on auto-reply when you are ready, and routine replies go out in the original Gmail thread using your own AI provider and product information.</p>
+        </div>
+        <div class="card">
+          <h3>Important replies get a person</h3>
+          <p>Set keywords such as refund or contract change. Matching replies go to Human Review, and optional Telegram or WhatsApp alerts tell you when to look.</p>
+        </div>
+        <div class="card">
+          <h3>Follow-ups and a clear record</h3>
+          <p>Follow-ups go out on schedule. Check the lead status and send log, and use the suppression list to honor opt-outs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <p class="section-sub">Four steps, no server to run. Everything lives in your own Google account.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Get the skill and set up your Sheet</h3>
+            <p>Buy it on Agensi, then create your own private Google Sheet and install the included Apps Script files.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h3>Add leads and your template</h3>
+            <p>Add your leads, write your outreach template, and enter your product information in the KnowledgeBase.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h3>Review and approve the first email</h3>
+            <p>Sending starts paused. You approve the first outreach email and queued follow-ups before anything is sent.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div>
+            <h3>Follow-ups run, and you stay in control</h3>
+            <p>Follow-ups and eligible replies run on their own. Replies that need judgment wait for you in Human Review.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Who it is for</h2>
+      <p class="section-sub">Built for founders and small sales or support teams that already work in Gmail and Google Sheets and want fewer manual inbox checks.</p>
+      <ul class="checklist">
+        <li><strong>You send outreach by email</strong> and lose track of who replied and who needs a follow-up.</li>
+        <li><strong>You want automation with a brake pedal:</strong> drafts are approved by you, and sensitive replies always reach a person.</li>
+        <li><strong>You already live in Gmail and Sheets</strong> and do not want another app or a server to maintain.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What you get</h2>
+      <p class="section-sub">Everything you need to run it yourself, in one download.</p>
+      <ul class="checklist">
+        <li><strong>A SKILL.md guide for your agent</strong> that explains the workflow step by step.</li>
+        <li><strong>The complete Apps Script source</strong> that powers the Sheet, the dashboard, and the review queue.</li>
+        <li><strong>Step-by-step installation and testing instructions</strong> so you can set it up in your own private Google Sheet and authorize your own Gmail account.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Questions</h2>
+      <div class="faq">
+        <div class="faq-item">
+          <h3>Will it start sending emails as soon as I install it?</h3>
+          <p>No. Sending starts paused. You approve the first outreach email and queued follow-ups. Automatic replies to eligible incoming messages run only after you enable them.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Do I need to run a server?</h3>
+          <p>No. The workflow runs in Google Apps Script. You add the included files to a Google Sheet, authorize Gmail, and configure the review rules and sending controls.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Which AI providers can I use?</h3>
+          <p>Choose Groq, OpenAI, Gemini, Anthropic Claude, or OpenRouter. Enter your own API key and an available model in AI settings. The provider may bill you separately.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="buy">
+      <div class="price">$13 <small>one-time</small></div>
+      <p>One download, yours to keep. Set it up in your own private Google Sheet and authorize your own Gmail account.</p>
+      <a class="btn" href="https://www.agensi.io/skills/ai-email-follow-up-reply-review-for-gmail">Buy on Agensi</a>
+    </section>
+  </main>
+
+  <footer>
+    Built by <a href="https://itsmebillah.github.io/">Md. Masum Billah</a>, Data Analyst and Automation Developer, Dhaka. Questions? <a href="mailto:itsmbillah@gmail.com">itsmbillah@gmail.com</a>
+  </footer>
+
+</div>
+</body>
+</html>
