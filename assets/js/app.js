@@ -1,8 +1,4 @@
         async function initializePortfolioApp() {
-            document.querySelectorAll('[data-dashboard-login]').forEach(link => {
-                link.href = DASHBOARD_URL;
-                link.rel = 'nofollow';
-            });
             initializePublicTheme();
             if (typeof initializeDataIntelligenceBackground === 'function') initializeDataIntelligenceBackground();
             if (typeof applySEOConfig === 'function') applySEOConfig();
@@ -22,10 +18,14 @@
                 });
             }
 
-            await loadDataPipelineStream();
-            replaceFontAwesomeIcons();
+            // The chatbot needs no portfolio data, so start it before the
+            // (potentially slow) data fetch; visitors can open the chat
+            // while the sections are still loading.
             initializeChatbotEngine();
             updatePortfolioLoader('ai');
+
+            await loadDataPipelineStream();
+            replaceFontAwesomeIcons();
             initializeMobileNavigation();
             initializeFormSubmission();
             completePortfolioLoader();

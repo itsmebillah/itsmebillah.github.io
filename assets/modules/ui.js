@@ -13,12 +13,41 @@
             });
         }
 
+        // The loader percentage used to sit at 0% until the whole portfolio
+        // API response arrived, which can take 10-25s on a cold Apps Script
+        // start. While real milestones are still pending, show an honest
+        // time-based floor (capped at 70%) so the loader visibly advances
+        // during the wait; real milestones always override it upwards.
+        let portfolioLoaderStartedAt = 0;
+        let portfolioLoaderFloorTimer = null;
+
+        function portfolioLoaderTimeFloor() {
+            if (!portfolioLoaderStartedAt) return 0;
+            const elapsedSeconds = (Date.now() - portfolioLoaderStartedAt) / 1000;
+            return Math.min(0.7, (elapsedSeconds / 14) * 0.7);
+        }
+
         function updatePortfolioLoader(taskName) {
+            // Start the waiting-progress clock on the very first call, even
+            // before the loader element itself has been injected, so the
+            // floor below is already running while the API fetch is in flight.
+            if (!portfolioLoaderStartedAt) {
+                portfolioLoaderStartedAt = Date.now();
+                portfolioLoaderFloorTimer = setInterval(() => {
+                    if (document.body.classList.contains('portfolio-loading') === false) {
+                        clearInterval(portfolioLoaderFloorTimer);
+                        portfolioLoaderFloorTimer = null;
+                        return;
+                    }
+                    updatePortfolioLoader();
+                }, 300);
+            }
             if (taskName) portfolioLoaderTasks.add(taskName);
             const loader = document.getElementById('loader');
             if (!loader) return;
 
-            const progress = Math.min(portfolioLoaderTasks.size / portfolioLoaderTaskList.length, 1);
+            const milestoneProgress = Math.min(portfolioLoaderTasks.size / portfolioLoaderTaskList.length, 1);
+            const progress = Math.min(Math.max(milestoneProgress, portfolioLoaderTimeFloor()), 1);
             const plugTravel = Math.min(Math.max(window.innerWidth * 0.12, 48), 92);
             const plugShift = Math.round(progress * plugTravel);
             const cableShift = Math.round(plugShift * 0.42);
@@ -49,6 +78,11 @@
         function completePortfolioLoader() {
             const loader = document.getElementById('loader');
             if (!loader) return;
+
+            if (portfolioLoaderFloorTimer) {
+                clearInterval(portfolioLoaderFloorTimer);
+                portfolioLoaderFloorTimer = null;
+            }
 
             portfolioLoaderTaskList.forEach(task => portfolioLoaderTasks.add(task));
             updatePortfolioLoader();

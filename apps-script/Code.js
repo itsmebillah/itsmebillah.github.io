@@ -4,7 +4,7 @@
 const MASTER_CONFIG = {
   sheetId: "1ZnoWdyyqzutrIs6SBnYfwN3a9aVsPNPJjzw9lWu76iE", // আপনার স্প্রেডশিট আইডি
   adminEmail: "itsmbillah@gmail.com",                     // নোটিফিকেশন ইমেইল
-  groqModel: "openai/gpt-oss-120b",                     // ফাস্ট এবং রিলায়েবল এআই মডেল
+  groqModel: "llama-3.3-70b-versatile",               // Faster responses than the 120B reasoning model; still strong for grounded Q&A
   tabs: {
     profile: "Profile",
     config: "Config",
@@ -75,7 +75,11 @@ function doGet(e) {
   const action = String(params.action || "health").trim();
 
   try {
-    try { logVisitorStream(e, action); } catch (logError) { logSafeError_("VISITOR_LOG_FAILED", logError); }
+    // Visitor logging is a sheet write on the request path, so skip it for
+    // chat messages where latency matters most; page loads still log.
+    if (action !== "chat") {
+      try { logVisitorStream(e, action); } catch (logError) { logSafeError_("VISITOR_LOG_FAILED", logError); }
+    }
 
     switch (action) {
       case "getAllData":
@@ -165,11 +169,8 @@ function logSafeError_(code, error) {
 // DATA EXTRACTOR & SCHEMA PARSER ENGINE
 // ==========================================
 function compileAllPortfolioData() {
-  const cache = CacheService.getScriptCache();
-  const cached = cache.get(MASTER_CONFIG.publicCacheKey);
-  if (cached) {
-    try { return JSON.parse(cached); } catch (error) { logSafeError_("CACHE_PARSE_FAILED", error); }
-  }
+  const cached = readCachedPublicDto_();
+  if (cached) return cached;
 
   const ss = SpreadsheetApp.openById(MASTER_CONFIG.sheetId);
   const result = {
@@ -193,11 +194,55 @@ function compileAllPortfolioData() {
   };
 
   const serialized = JSON.stringify(result);
-  if (serialized.length <= 90000) {
-    try { cache.put(MASTER_CONFIG.publicCacheKey, serialized, MASTER_CONFIG.publicCacheSeconds); }
-    catch (error) { logSafeError_("CACHE_WRITE_FAILED", error); }
-  }
+  writeCachedPublicDto_(serialized);
   return result;
+}
+
+// The public DTO is larger than one CacheService value (100KB), so the old
+// single-key write (guarded by `serialized.length <= 90000`) silently never
+// cached anything and every page load paid the full compile cost. Store it
+// in 90KB chunks plus a small meta key holding the chunk count.
+function readCachedPublicDto_() {
+  const cache = CacheService.getScriptCache();
+  const meta = cache.get(MASTER_CONFIG.publicCacheKey + ":meta");
+  if (!meta) {
+    // Backwards compatibility with payloads cached under the old single key.
+    const legacy = cache.get(MASTER_CONFIG.publicCacheKey);
+    if (!legacy) return null;
+    try { return JSON.parse(legacy); } catch (error) { logSafeError_("CACHE_PARSE_FAILED", error); return null; }
+  }
+  try {
+    const parts = JSON.parse(meta);
+    let serialized = "";
+    for (let i = 0; i < parts; i++) {
+      const chunk = cache.get(MASTER_CONFIG.publicCacheKey + ":" + i);
+      if (chunk === null || chunk === undefined) return null;
+      serialized += chunk;
+    }
+    return JSON.parse(serialized);
+  } catch (error) {
+    logSafeError_("CACHE_PARSE_FAILED", error);
+    return null;
+  }
+}
+
+function writeCachedPublicDto_(serialized) {
+  const cache = CacheService.getScriptCache();
+  const CHUNK_SIZE = 90000;
+  const parts = Math.ceil(serialized.length / CHUNK_SIZE);
+  try {
+    for (let i = 0; i < parts; i++) {
+      cache.put(
+        MASTER_CONFIG.publicCacheKey + ":" + i,
+        serialized.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE),
+        MASTER_CONFIG.publicCacheSeconds
+      );
+    }
+    cache.put(MASTER_CONFIG.publicCacheKey + ":meta", JSON.stringify(parts), MASTER_CONFIG.publicCacheSeconds);
+    cache.remove(MASTER_CONFIG.publicCacheKey);
+  } catch (error) {
+    logSafeError_("CACHE_WRITE_FAILED", error);
+  }
 }
 
 function buildPublicSiteFeatures_(ss) {
@@ -372,6 +417,23 @@ function normalizeBoolean_(value) {
 
 function invalidatePublicPortfolioCache_() {
   CacheService.getScriptCache().remove(MASTER_CONFIG.publicCacheKey);
+  CacheService.getScriptCache().remove(MASTER_CONFIG.publicCacheKey + ":meta");
+  CacheService.getScriptCache().remove("portfolio_ai_context_v1");
+}
+
+// The AI system prompt + knowledge rows were re-read from the sheet on every
+// chat message. Cache them for 10 minutes like the public DTO; admin edits
+// invalidate them via invalidatePublicPortfolioCache_().
+function readCachedAiContext_(ss) {
+  const cache = CacheService.getScriptCache();
+  const key = "portfolio_ai_context_v1";
+  try {
+    const cached = cache.get(key);
+    if (cached) return JSON.parse(cached);
+  } catch (error) { /* fall through and rebuild */ }
+  const fresh = buildPrivateAiContext_(ss);
+  try { cache.put(key, JSON.stringify(fresh), 600); } catch (error) {}
+  return fresh;
 }
 
 // ==========================================
@@ -384,7 +446,7 @@ function executeGroqAiPipeline(userMessage) {
     const ss = SpreadsheetApp.openById(MASTER_CONFIG.sheetId);
     const dataset = compileAllPortfolioData().data;
     const prof = dataset.profile;
-    const privateAiContext = buildPrivateAiContext_(ss);
+    const privateAiContext = readCachedAiContext_(ss);
     
     // ১. আপনার দেওয়া প্রম্পট স্ট্রাকচার অনুযায়ী Live Unified Context স্ট্রিং বিল্ড
     let dynamicSystemContext = privateAiContext.systemPrompt || `You are the exclusive AI Knowledge Agent for ${prof.Name || "Md. Masum Billah"}. Answer accurately and professionally using only the supplied portfolio context. If the answer is not supported, say so and offer the public contact path.`;
