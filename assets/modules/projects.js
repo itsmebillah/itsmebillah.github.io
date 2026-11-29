@@ -46,7 +46,7 @@
                                         ${tagList.map(t => `<span class="project-tag">${escapeHtml(String(t).trim())}</span>`).join('')}
                                     </div>
                                     <div class="flex gap-4">
-                                        ${live ? `<a href="${escapeHtml(live)}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-gradient-to-r from-orange-500 to-pink-500 rounded-full text-white text-xs font-semibold tracking-wide"><i class="fas fa-external-link-alt mr-2"></i>Live Framework</a>`:''}
+                                        ${live ? `<a href="${escapeHtml(live)}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-gradient-to-r from-orange-500 to-pink-500 rounded-full text-white text-xs font-semibold tracking-wide"><i class="fas fa-external-link-alt mr-2"></i>Live Demo</a>`:''}
                                         ${git && git !== '#' ? `<a href="${escapeHtml(git)}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 glass rounded-full text-white text-xs font-semibold tracking-wide border border-white/20"><i class="fab fa-github mr-2"></i>Repository</a>`:''}
                                     </div>
                                 </div>
