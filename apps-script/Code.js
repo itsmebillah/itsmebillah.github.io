@@ -4,7 +4,7 @@
 const MASTER_CONFIG = {
   sheetId: "1ZnoWdyyqzutrIs6SBnYfwN3a9aVsPNPJjzw9lWu76iE", // আপনার স্প্রেডশিট আইডি
   adminEmail: "itsmbillah@gmail.com",                     // নোটিফিকেশন ইমেইল
-  groqModel: "llama-3.3-70b-versatile",               // Faster responses than the 120B reasoning model; still strong for grounded Q&A
+  groqModel: "openai/gpt-oss-120b",                   // Groq retired llama-3.3-70b-versatile on 16 Aug 2026; gpt-oss-120b is Groq's recommended replacement
   tabs: {
     profile: "Profile",
     config: "Config",
