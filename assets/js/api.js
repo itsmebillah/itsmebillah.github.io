@@ -70,40 +70,57 @@
             // The fresh response re-renders afterwards. This is what makes
             // repeat visits fast even when the Apps Script backend is cold.
             const cachedFirst = readLastKnownGood();
+            let cachedRendered = false;
             if (cachedFirst) {
                 try {
                     applyPayload(cachedFirst.data);
                     updatePortfolioLoader('apps');
                     updatePortfolioLoader('sheets');
+                    cachedRendered = true;
                 } catch (error) { /* fall through to the network fetch */ }
             }
 
-            try {
-                const response = portfolioDataRequest
-                    ? await portfolioDataRequest
-                    : await fetch(`${GAS_API_URL}?${new URLSearchParams({ action: 'getAllData', clientId: getPortfolioClientId() }).toString()}`);
-                if (!response.ok) throw new Error(`Portfolio API request failed with status ${response.status}`);
-                updatePortfolioLoader('apps');
-                let result = await response.json();
-                if (typeof result === 'string') result = JSON.parse(result);
-                if (!result || result.success !== true || !result.data ||
-                    (result.schemaVersion !== undefined && result.schemaVersion !== 1)) {
-                    throw new Error('Portfolio API returned an invalid response.');
-                }
-                updatePortfolioLoader('sheets');
-                applyPayload(result.data);
-                if (result.schemaVersion === 1) {
-                    try { localStorage.setItem(cacheKey, JSON.stringify(result)); } catch (error) {}
-                }
-            } catch (error) {
-                console.error('Data pipeline stream sync failure:', error);
-                const cached = cachedFirst || readLastKnownGood();
-                if (cached) {
-                    applyPayload(cached.data);
+            // Refresh the portfolio data from the network. When cached content
+            // is already on screen this runs in the background: the loader
+            // must not stay open for a slow round trip while the page is
+            // already usable, so the caller decides whether to await it.
+            const refreshPortfolioData = async () => {
+                try {
+                    const response = portfolioDataRequest
+                        ? await portfolioDataRequest
+                        : await fetch(`${GAS_API_URL}?${new URLSearchParams({ action: 'getAllData', clientId: getPortfolioClientId() }).toString()}`);
+                    if (!response.ok) throw new Error(`Portfolio API request failed with status ${response.status}`);
                     updatePortfolioLoader('apps');
+                    let result = await response.json();
+                    if (typeof result === 'string') result = JSON.parse(result);
+                    if (!result || result.success !== true || !result.data ||
+                        (result.schemaVersion !== undefined && result.schemaVersion !== 1)) {
+                        throw new Error('Portfolio API returned an invalid response.');
+                    }
                     updatePortfolioLoader('sheets');
-                } else {
-                    showUnavailableState();
+                    applyPayload(result.data);
+                    if (result.schemaVersion === 1) {
+                        try { localStorage.setItem(cacheKey, JSON.stringify(result)); } catch (error) {}
+                    }
+                } catch (error) {
+                    console.error('Data pipeline stream sync failure:', error);
+                    const cached = cachedFirst || readLastKnownGood();
+                    if (cached) {
+                        applyPayload(cached.data);
+                        updatePortfolioLoader('apps');
+                        updatePortfolioLoader('sheets');
+                    } else {
+                        showUnavailableState();
+                    }
                 }
+            };
+
+            if (cachedRendered) {
+                // Cached content is already rendered: refresh in the
+                // background and return now so the loader can dismiss
+                // promptly instead of waiting on the network round trip.
+                refreshPortfolioData();
+                return;
             }
+            await refreshPortfolioData();
         }

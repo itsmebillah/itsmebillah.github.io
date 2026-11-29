@@ -38,7 +38,7 @@
 
                 return `
                     <div class="glass rounded-3xl overflow-hidden flex flex-col md:flex-row border border-white/5 hover:border-orange-500/30 transition" data-blog-slug="${slug}" data-blog-url="${blogUrl}">
-                        <div class="md:w-1/3 h-40 md:h-auto"><img src="${escapeHtml(thumb)}" loading="lazy" decoding="async" width="400" height="160" class="w-full h-full object-cover" alt="${title} case study thumbnail"></div>
+                        <div class="md:w-1/3 h-40 md:h-auto"><img src="${escapeHtml(thumb)}" loading="lazy" decoding="async" width="400" height="160" class="w-full h-full object-contain bg-white/5" alt="${title} case study thumbnail"></div>
                         <div class="p-5 md:w-2/3 flex flex-col justify-between">
                             <div>
                                 <div class="flex justify-between items-center mb-1.5 text-[10px]">
@@ -50,7 +50,7 @@
                             </div>
                             <div class="flex justify-between items-center text-[11px]">
                                 <span class="text-gray-500">${date}</span>
-                                <button onclick="openBlogArticle(${idx})" type="button" class="text-white font-semibold hover:text-orange-500 flex items-center" data-blog-slug="${slug}" data-blog-url="${blogUrl}">Read Segment <i class="fas fa-arrow-right ml-1.5 text-[9px]"></i></button>
+                                <button onclick="openBlogArticle(${idx})" type="button" class="text-white font-semibold hover:text-orange-500 flex items-center" data-blog-slug="${slug}" data-blog-url="${blogUrl}">Read Article <i class="fas fa-arrow-right ml-1.5 text-[9px]"></i></button>
                             </div>
                         </div>
                     </div>`;
@@ -74,7 +74,7 @@
                 <div class="mb-2"><span class="text-orange-500 font-bold uppercase text-[11px] tracking-widest">${cat}</span></div>
                 <h1 id="blogModalTitle" class="text-xl md:text-2xl font-bold text-white mb-3 leading-tight">${title}</h1>
                 ${desc ? `<p class="text-gray-400 text-xs leading-relaxed mb-4">${desc}</p>` : ''}
-                <img src="${escapeHtml(thumb)}" loading="lazy" decoding="async" width="800" height="224" class="w-full h-32 sm:h-36 md:h-40 object-cover rounded-xl mb-4 border border-white/10" alt="${title} case study image">
+                <img src="${escapeHtml(thumb)}" loading="lazy" decoding="async" width="800" height="224" class="w-full h-32 sm:h-36 md:h-40 object-contain bg-white/5 rounded-xl mb-4 border border-white/10" alt="${title} case study image">
                 <div class="blog-article-content text-gray-300 text-xs bg-white/5 p-5 rounded-xl max-h-[420px] md:max-h-[460px] overflow-y-auto font-normal">
                     <div class="animate-pulse text-gray-500">Loading full case study...</div>
                 </div>`;
@@ -91,7 +91,7 @@
                     <div class="mb-2"><span class="text-orange-500 font-bold uppercase text-[11px] tracking-widest">${cat}</span></div>
                     <h1 id="blogModalTitle" class="text-xl md:text-2xl font-bold text-white mb-3 leading-tight">${title}</h1>
                     ${descriptionLead}
-                    <img src="${escapeHtml(thumb)}" loading="lazy" decoding="async" width="800" height="224" class="w-full h-32 sm:h-36 md:h-40 object-cover rounded-xl mb-4 border border-white/10" alt="${title} case study image">
+                    <img src="${escapeHtml(thumb)}" loading="lazy" decoding="async" width="800" height="224" class="w-full h-32 sm:h-36 md:h-40 object-contain bg-white/5 rounded-xl mb-4 border border-white/10" alt="${title} case study image">
                     <div class="blog-article-content text-gray-300 text-xs bg-white/5 p-5 rounded-xl max-h-[420px] md:max-h-[460px] overflow-y-auto font-normal">
                         ${content}
                     </div>`;
@@ -103,7 +103,7 @@
                     <div class="mb-2"><span class="text-orange-500 font-bold uppercase text-[11px] tracking-widest">${cat}</span></div>
                     <h1 id="blogModalTitle" class="text-xl md:text-2xl font-bold text-white mb-3 leading-tight">${title}</h1>
                     ${fallbackDescriptionLead}
-                    <img src="${escapeHtml(thumb)}" loading="lazy" decoding="async" width="800" height="224" class="w-full h-32 sm:h-36 md:h-40 object-cover rounded-xl mb-4 border border-white/10" alt="${title} case study image">
+                    <img src="${escapeHtml(thumb)}" loading="lazy" decoding="async" width="800" height="224" class="w-full h-32 sm:h-36 md:h-40 object-contain bg-white/5 rounded-xl mb-4 border border-white/10" alt="${title} case study image">
                     <div class="blog-article-content text-gray-300 text-xs bg-white/5 p-5 rounded-xl max-h-[420px] md:max-h-[460px] overflow-y-auto font-normal">
                         ${renderMixedBlogContent(readObjProp(blog, 'Content') || readObjProp(blog, 'Description') || 'No content available.')}
                     </div>`;

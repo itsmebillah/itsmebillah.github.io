@@ -93,11 +93,15 @@
             if (subtitle) subtitle.textContent = 'Systems connected. Launching portfolio.';
             if (title) title.textContent = '⚡ Portfolio Online';
 
+            // Dismiss promptly once the page is ready: only a short pause so
+            // the "Portfolio Online" state is visible, then fade out. The
+            // old 700ms wait kept the overlay blocking the hero for no
+            // reason once the data had already rendered.
             setTimeout(() => {
                 loader.style.opacity = '0';
                 document.body.classList.remove('portfolio-loading');
                 setTimeout(() => loader.style.display = 'none', 500);
-            }, 700);
+            }, 150);
         }
 
 
