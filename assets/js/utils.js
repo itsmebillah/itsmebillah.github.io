@@ -17,11 +17,19 @@
                         ? window.crypto.randomUUID()
                         : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 14)}`;
                     localStorage.setItem(storageKey, value);
+                    // First visit from this browser: remember it for this
+                    // page load so the visit can be counted as a new
+                    // visitor exactly once.
+                    window.__portfolioIsNewVisitor = true;
                 }
                 return value;
             } catch (error) {
                 return 'anonymous-browser';
             }
+        }
+
+        function isNewPortfolioVisitor() {
+            return window.__portfolioIsNewVisitor === true;
         }
 
         function escapeHtml(value) {

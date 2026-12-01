@@ -569,12 +569,17 @@ function logVisitorStream(e, action) {
   let sheet = ss.getSheetByName(MASTER_CONFIG.tabs.visitorLog);
   if (!sheet) {
     sheet = ss.insertSheet(MASTER_CONFIG.tabs.visitorLog);
-    sheet.appendRow(['Timestamp', 'VisitorID', 'Page', 'Referrer', 'ScreenSize', 'UserAgent', 'TimeSpent']);
+    sheet.appendRow(['Timestamp', 'VisitorID', 'Page', 'Referrer', 'ScreenSize', 'UserAgent', 'TimeSpent', 'IsNew', 'UTMSource', 'UTMMedium', 'UTMCampaign']);
   }
   const params = e.parameter || {};
   const visitorId = params.clientId ? hashIdentifier_(params.clientId) : "anonymous";
   const page = String(params.view || normalizedAction).slice(0, 100);
-  sheet.appendRow([new Date(), visitorId, page, "", "", "", ""]);
+  const referrer = String(params.referrer || "").slice(0, 300);
+  const isNew = params.isNew === "1" ? "TRUE" : "FALSE";
+  const utmSource = String(params.utm_source || "").replace(/[^a-zA-Z0-9_.\-]/g, "").slice(0, 80);
+  const utmMedium = String(params.utm_medium || "").replace(/[^a-zA-Z0-9_.\-]/g, "").slice(0, 80);
+  const utmCampaign = String(params.utm_campaign || "").replace(/[^a-zA-Z0-9_.\-]/g, "").slice(0, 80);
+  sheet.appendRow([new Date(), visitorId, page, referrer, "", "", "", isNew, utmSource, utmMedium, utmCampaign]);
 }
 
 function validateChatMessage_(value) {

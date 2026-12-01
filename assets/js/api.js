@@ -3,12 +3,27 @@
         // for every component partial to arrive first. loadDataPipelineStream()
         // awaits this promise; if the early start fails it falls back to a
         // normal fetch inside that function.
+        // Visit context for the backend visitor log: which page, where the
+        // visitor came from, any UTM tags on the link they followed, and
+        // whether this browser is visiting for the first time.
+        const portfolioVisitParams = () => {
+            const params = { action: 'getAllData' };
+            try {
+                params.clientId = typeof getPortfolioClientId === 'function' ? getPortfolioClientId() : 'anonymous';
+                params.view = window.location.pathname || '/';
+                params.referrer = document.referrer || '';
+                const search = new URLSearchParams(window.location.search || '');
+                params.utm_source = search.get('utm_source') || '';
+                params.utm_medium = search.get('utm_medium') || '';
+                params.utm_campaign = search.get('utm_campaign') || '';
+                params.isNew = typeof isNewPortfolioVisitor === 'function' && isNewPortfolioVisitor() ? '1' : '0';
+            } catch (error) { /* fall through with action only */ }
+            return params;
+        };
+
         const portfolioDataRequest = (() => {
             try {
-                const requestParams = new URLSearchParams({
-                    action: 'getAllData',
-                    clientId: typeof getPortfolioClientId === 'function' ? getPortfolioClientId() : 'anonymous'
-                });
+                const requestParams = new URLSearchParams(portfolioVisitParams());
                 const p = fetch(`${GAS_API_URL}?${requestParams.toString()}`);
                 // Prevent an unhandled-rejection warning if this promise is
                 // never awaited; awaiting it later still observes rejections.
@@ -88,7 +103,7 @@
                 try {
                     const response = portfolioDataRequest
                         ? await portfolioDataRequest
-                        : await fetch(`${GAS_API_URL}?${new URLSearchParams({ action: 'getAllData', clientId: getPortfolioClientId() }).toString()}`);
+                        : await fetch(`${GAS_API_URL}?${new URLSearchParams(portfolioVisitParams()).toString()}`);
                     if (!response.ok) throw new Error(`Portfolio API request failed with status ${response.status}`);
                     updatePortfolioLoader('apps');
                     let result = await response.json();
