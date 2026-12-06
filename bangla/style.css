@@ -1,4 +1,4 @@
-/* ইটস মি বিল্লাহ ব্লগ, সহজ আর পরিষ্কার ডিজাইন */
+/* মো. মাসুম বিল্লাহ ব্লগ, সহজ আর পরিষ্কার ডিজাইন */
 * { box-sizing: border-box; }
 body {
   margin: 0;
@@ -16,7 +16,7 @@ header {
   padding: 28px 16px 20px;
 }
 header .wrap, main, footer .wrap { max-width: 720px; margin: 0 auto; }
-header h1 { margin: 0 0 4px; font-size: 30px; line-height: 1.3; }
+header h1 { margin: 0 0 4px; font-size: 48px; line-height: 1.25; font-weight: 700; }
 header h1 a { color: #fff; }
 header p { margin: 0; opacity: 0.95; font-size: 16px; }
 nav { background: #0f7a83; padding: 8px 16px; }
@@ -81,6 +81,6 @@ footer {
 footer a { margin-right: 14px; }
 @media (max-width: 560px) {
   body { font-size: 17px; }
-  header h1 { font-size: 25px; }
+  header h1 { font-size: 34px; }
   h2 { font-size: 21px; }
 }
