@@ -1,1 +1,89 @@
-ICAgICAgICBmdW5jdGlvbiByZW5kZXJUaW1lbGluZShleHAsIGVkdSkgewogICAgICAgICAgICBjb25zdCBjb250YWluZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgndGltZWxpbmVDb250YWluZXInKTsKICAgICAgICAgICAgaWYoIWNvbnRhaW5lcikgcmV0dXJuOwoKICAgICAgICAgICAgY29uc3QgdW5pZmllZExpc3QgPSBbXTsKICAgICAgICAgICAgaWYoZXhwKSBleHAuZm9yRWFjaChpID0+IHVuaWZpZWRMaXN0LnB1c2goey4uLmksIGJsb2NrVHlwZTogJ2V4cCd9KSk7CiAgICAgICAgICAgIGlmKGVkdSkgZWR1LmZvckVhY2goaSA9PiB1bmlmaWVkTGlzdC5wdXNoKHsuLi5pLCBibG9ja1R5cGU6ICdlZHUnfSkpOwogICAgICAgICAgICBpZih1bmlmaWVkTGlzdC5sZW5ndGggPT09IDApIHJldHVybjsKCiAgICAgICAgICAgIC8vIFBhcnNlIGEgc3RhcnQvZW5kIHllYXIgZnJvbSBhIFBlcmlvZCBsaWtlICJKdW5lIDIwMjYg4oCTIFByZXNlbnQiIG9yICIyMDE4IOKAkyAyMDIyIi4KICAgICAgICAgICAgY29uc3QgcGFyc2VZZWFycyA9IChwZXJpb2QpID0+IHsKICAgICAgICAgICAgICAgIGNvbnN0IHllYXJzID0gU3RyaW5nKHBlcmlvZCB8fCAnJykubWF0Y2goL1xkezR9L2cpIHx8IFtdOwogICAgICAgICAgICAgICAgY29uc3Qgc3RhcnQgPSB5ZWFycy5sZW5ndGggPyBwYXJzZUludCh5ZWFyc1swXSwgMTApIDogMDsKICAgICAgICAgICAgICAgIGxldCBlbmQgPSA5OTk5OwogICAgICAgICAgICAgICAgaWYgKHllYXJzLmxlbmd0aCA+IDEpIGVuZCA9IHBhcnNlSW50KHllYXJzWzFdLCAxMCk7CiAgICAgICAgICAgICAgICBlbHNlIGlmICghL3ByZXNlbnQvaS50ZXN0KFN0cmluZyhwZXJpb2QgfHwgJycpKSkgZW5kID0gc3RhcnQ7CiAgICAgICAgICAgICAgICByZXR1cm4geyBzdGFydCwgZW5kIH07CiAgICAgICAgICAgIH07CiAgICAgICAgICAgIHVuaWZpZWRMaXN0LmZvckVhY2goaXRlbSA9PiB7IGl0ZW0uX3llYXJzID0gcGFyc2VZZWFycyhyZWFkT2JqUHJvcChpdGVtLCAnUGVyaW9kJykpOyB9KTsKICAgICAgICAgICAgLy8gT2xkZXN0IGZpcnN0IChib3R0b20gb2YgdGhlIHRyZWUpLCB0aGVuIHJldmVyc2Ugc28gdGhlIG5ld2VzdCBpcyBhdCB0aGUgdG9wLgogICAgICAgICAgICB1bmlmaWVkTGlzdC5zb3J0KChhLCBiKSA9PiAoYS5feWVhcnMuc3RhcnQgLSBiLl95ZWFycy5zdGFydCkgfHwgKGEuX3llYXJzLmVuZCAtIGIuX3llYXJzLmVuZCkpOwogICAgICAgICAgICBjb25zdCBvcmRlcmVkID0gdW5pZmllZExpc3Quc2xpY2UoKS5yZXZlcnNlKCk7CiAgICAgICAgICAgIGNvbnN0IHRvdGFsID0gb3JkZXJlZC5sZW5ndGg7CgogICAgICAgICAgICAvLyBSZWFsIHRyZWUgdHJ1bmsgKGZyb20gdGhlIGFwcHJvdmVkIGRlbW8gdjMpOiB0aGljaywgdGFwZXJlZCwgYmFyayBncmFkaWVudCwKICAgICAgICAgICAgLy8gdmVydGljYWwgYmFyayBzdHJlYWtzLCBhIGtub3QsIHJvb3RzIGF0IHRoZSBiYXNlLCBncm91bmQgbGluZSwgYW5kIGEgYmFyZQogICAgICAgICAgICAvLyB5b3VuZyBncmVlbiBzaG9vdCBhdCB0aGUgdmVyeSB0b3AgY3VydmluZyB1cC1sZWZ0LiBCcmFuY2hlcyBhcmUgZHJhd24gYnkKICAgICAgICAgICAgLy8gQ1NTICgudGltZWxpbmUtaXRlbTo6YmVmb3JlKSBzbyB0aGV5IGFsd2F5cyBsaW5lIHVwIHdpdGggdGhlaXIgbGVhZi4KICAgICAgICAgICAgY29uc3QgdHJlZUFydCA9ICc8c3ZnIGNsYXNzPSJjYXJlZXItdHJlZS1hcnQiIHZpZXdCb3g9IjE3MCAwIDIyMCAxMTgwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBhcmlhLWhpZGRlbj0idHJ1ZSI+JwogICAgICAgICAgICAgICAgKyAnPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJjYXJlZXJCYXJrIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+JwogICAgICAgICAgICAgICAgKyAnPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNWQzYTFhIi8+PHN0b3Agb2Zmc2V0PSIuMzUiIHN0b3AtY29sb3I9IiM4YjVhMmIiLz4nCiAgICAgICAgICAgICAgICArICc8c3RvcCBvZmZzZXQ9Ii42IiBzdG9wLWNvbG9yPSIjYTA2YTM1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNGUyZjE0Ii8+JwogICAgICAgICAgICAgICAgKyAnPC9saW5lYXJHcmFkaWVudD48L2RlZnM+JwogICAgICAgICAgICAgICAgKyAnPHBhdGggZD0iTTI1MiAxMTcwIEMgMjMwIDExNjAsIDIwNSAxMTYyLCAxODUgMTE3MiBMIDIwMCAxMTc4IEMgMjI1IDExNzIsIDI0NSAxMTc0LCAyNTggMTE3OCBaIiBmaWxsPSIjNWQzYTFhIi8+JwogICAgICAgICAgICAgICAgKyAnPHBhdGggZD0iTTMwOCAxMTcwIEMgMzMwIDExNjAsIDM1NSAxMTYyLCAzNzUgMTE3MiBMIDM2MCAxMTc4IEMgMzM1IDExNzIsIDMxNSAxMTc0LCAzMDIgMTE3OCBaIiBmaWxsPSIjNWQzYTFhIi8+JwogICAgICAgICAgICAgICAgKyAnPGxpbmUgeDE9IjE4MCIgeTE9IjExNzQiIHgyPSIzODAiIHkyPSIxMTc0IiBzdHJva2U9IiM3YzRhMTIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+JwogICAgICAgICAgICAgICAgKyAnPHBhdGggZmlsbD0idXJsKCNjYXJlZXJCYXJrKSIgZD0iTTI1MiAxMTcwIEMgMjU4IDEwNjAsIDI1MCA5ODAsIDI2MiA5MDAgQyAyNzAgODMwLCAyNTggNzYwLCAyNjggNjgwIEMgMjc2IDYxMCwgMjY0IDU0MCwgMjcyIDQ2MCBDIDI3OCAzOTAsIDI2OCAzMjAsIDI3NCAyNTAgQyAyNzggMTkwLCAyNzIgMTMwLCAyNzYgODIgTCAyODggODIgQyAyODYgMTMwLCAyOTIgMTkwLCAyODggMjUwIEMgMjg0IDMyMCwgMjk0IDM5MCwgMjg4IDQ2MCBDIDI4MiA1NDAsIDI5NCA2MTAsIDI4NiA2ODAgQyAyNzggNzYwLCAyOTAgODMwLCAyODIgOTAwIEMgMjc0IDk4MCwgMjg0IDEwNjAsIDMwOCAxMTcwIFoiLz4nCiAgICAgICAgICAgICAgICArICc8cGF0aCBkPSJNMjcyIDExNTAgQyAyNjggMTAwMCwgMjc2IDg1MCwgMjcwIDcwMCBDIDI2NiA1NjAsIDI3NCA0MjAsIDI3MCAyODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRlMmYxNCIgc3Ryb2tlLXdpZHRoPSIyLjUiIG9wYWNpdHk9Ii41NSIvPicKICAgICAgICAgICAgICAgICsgJzxwYXRoIGQ9Ik0yOTAgMTE1MCBDIDI5MiAxMDEwLCAyODQgODYwLCAyOTAgNzIwIEMgMjk0IDU4MCwgMjg2IDQzMCwgMjkwIDMwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI0NDIzIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9Ii41Ii8+JwogICAgICAgICAgICAgICAgKyAnPHBhdGggZD0iTTI4MCA5MDAgQyAyNzggODIwLCAyODIgNzQwLCAyODAgNjYwIiBmaWxsPSJub25lIiBzdHJva2U9IiMzZDI0MTAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjQ1Ii8+JwogICAgICAgICAgICAgICAgKyAnPGVsbGlwc2UgY3g9IjI4MSIgY3k9IjYwMCIgcng9IjUiIHJ5PSI4IiBmaWxsPSIjNGUyZjE0IiBvcGFjaXR5PSIuNiIvPicKICAgICAgICAgICAgICAgICsgJzxwYXRoIGQ9Ik0yODIgODIgQyAyNzIgNTIsIDI1MiAzMiwgMjI2IDE0IiBmaWxsPSJub25lIiBzdHJva2U9IiM3YmEyM2YiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+JwogICAgICAgICAgICAgICAgKyAnPGNpcmNsZSBjeD0iMjI2IiBjeT0iMTQiIHI9IjUiIGZpbGw9IiM3YmEyM2YiLz4nCiAgICAgICAgICAgICAgICArICc8L3N2Zz4nOwoKICAgICAgICAgICAgY29udGFpbmVyLmlubmVySFRNTCA9IHRyZWVBcnQgKyBvcmRlcmVkLm1hcCgoaXRlbSwgaW5kZXgpID0+IHsKICAgICAgICAgICAgICAgIGNvbnN0IG51bSA9IHRvdGFsIC0gaW5kZXg7IC8vIDEgPSBvbGRlc3QgKGJvdHRvbSBsZWFmKSwgdG90YWwgPSBuZXdlc3QgKHRvcCBsZWFmKQogICAgICAgICAgICAgICAgY29uc3QgcGVyaW9kID0gZXNjYXBlSHRtbChyZWFkT2JqUHJvcChpdGVtLCAnUGVyaW9kJykpOwogICAgICAgICAgICAgICAgY29uc3QgdGl0bGUgPSBlc2NhcGVIdG1sKHJlYWRPYmpQcm9wKGl0ZW0sICdUaXRsZScpIHx8IHJlYWRPYmpQcm9wKGl0ZW0sICdEZWdyZWUnKSk7CiAgICAgICAgICAgICAgICBjb25zdCBjZW50ZXIgPSBlc2NhcGVIdG1sKHJlYWRPYmpQcm9wKGl0ZW0sICdDb21wYW55JykgfHwgcmVhZE9ialByb3AoaXRlbSwgJ0luc3RpdHV0aW9uJykpOwogICAgICAgICAgICAgICAgY29uc3QgZGVzYyA9IGVzY2FwZUh0bWwocmVhZE9ialByb3AoaXRlbSwgJ0Rlc2NyaXB0aW9uJykpOwogICAgICAgICAgICAgICAgY29uc3QgdGFnID0gaXRlbS5ibG9ja1R5cGUgPT09ICdlZHUnID8gJ0VkdWNhdGlvbicgOiAnRXhwZXJpZW5jZSc7CgogICAgICAgICAgICAgICAgcmV0dXJuIGAKICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzPSJ0aW1lbGluZS1pdGVtIHRpbWVsaW5lLSR7aXRlbS5ibG9ja1R5cGV9IiBkYXRhLXRpbWVsaW5lLXR5cGU9IiR7aXRlbS5ibG9ja1R5cGV9Ij4KICAgICAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzcz0idGltZWxpbmUtY29udGVudCI+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzcz0ibGVhZi1udW0iIGFyaWEtaGlkZGVuPSJ0cnVlIj4ke251bX08L3NwYW4+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzcz0idGltZWxpbmUtcGVyaW9kIj4ke3BlcmlvZH08L3NwYW4+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8aDMgY2xhc3M9InRleHQtYmFzZSBmb250LWJvbGQiPiR7dGl0bGV9PC9oMz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJ0aW1lbGluZS1jb21wYW55IHRleHQteHMiPiR7Y2VudGVyfTwvc3Bhbj4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxwIGNsYXNzPSJ0aW1lbGluZS1kZXNjcmlwdGlvbiB0ZXh0LXhzIG10LTIgbGVhZGluZy1yZWxheGVkIj4ke2Rlc2N9PC9wPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3M9ImxlYWYtdGFnIj4ke3RhZ308L3NwYW4+CiAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgICAgICAgIDwvZGl2PmA7CiAgICAgICAgICAgIH0pLmpvaW4oJycpOwogICAgICAgIH0KCgo=
+        function renderTimeline(exp, edu) {
+            const container = document.getElementById('timelineContainer');
+            if(!container) return;
+
+            // Current-role descriptions are written in the past tense in the
+            // source data ("Prepared...", "analyzed..."), but a role that is
+            // still held should read in the present tense. Normalize the
+            // leading verbs of each clause for roles whose period includes
+            // "Present". Past roles are left untouched.
+            const presentTenseVerbs = {
+                prepared: 'Prepare', analyzed: 'Analyze', built: 'Build', managed: 'Manage',
+                automated: 'Automate', created: 'Create', developed: 'Develop', designed: 'Design',
+                led: 'Lead', delivered: 'Deliver', improved: 'Improve', handled: 'Handle',
+                maintained: 'Maintain', coordinated: 'Coordinate', generated: 'Generate',
+                implemented: 'Implement', optimized: 'Optimize', monitored: 'Monitor',
+                supported: 'Support', processed: 'Process', reviewed: 'Review', tracked: 'Track',
+                validated: 'Validate', owned: 'Own', drove: 'Drive', ran: 'Run'
+            };
+            const toPresentTense = desc => String(desc || '').replace(/(^|,\s*|\band\s+)([A-Za-z]+)/g, (match, sep, word) => {
+                const lower = word.toLowerCase();
+                return presentTenseVerbs[lower] ? sep + presentTenseVerbs[lower] : match;
+            });
+
+            const unifiedList = [];
+            if(exp) exp.forEach(i => unifiedList.push({...i, blockType: 'exp'}));
+            if(edu) edu.forEach(i => unifiedList.push({...i, blockType: 'edu'}));
+            if(unifiedList.length === 0) return;
+
+            // Parse a start/end year from a Period like "June 2026 – Present" or "2018 – 2022".
+            const parseYears = (period) => {
+                const years = String(period || '').match(/\d{4}/g) || [];
+                const start = years.length ? parseInt(years[0], 10) : 0;
+                let end = 9999;
+                if (years.length > 1) end = parseInt(years[1], 10);
+                else if (!/present/i.test(String(period || ''))) end = start;
+                return { start, end };
+            };
+            unifiedList.forEach(item => { item._years = parseYears(readObjProp(item, 'Period')); });
+            // Oldest first (bottom of the tree), then reverse so the newest is at the top.
+            unifiedList.sort((a, b) => (a._years.start - b._years.start) || (a._years.end - b._years.end));
+            const ordered = unifiedList.slice().reverse();
+            const total = ordered.length;
+
+            // Real tree trunk (from the approved demo v3): thick, tapered, bark gradient,
+            // vertical bark streaks, a knot, roots at the base, ground line, and a bare
+            // young green shoot at the very top curving up-left. Branches are drawn by
+            // CSS (.timeline-item::before) so they always line up with their leaf.
+            const treeArt = '<svg class="career-tree-art" viewBox="170 0 220 1180" preserveAspectRatio="none" aria-hidden="true">'
+                + '<defs><linearGradient id="careerBark" x1="0" y1="0" x2="1" y2="0">'
+                + '<stop offset="0" stop-color="#5d3a1a"/><stop offset=".35" stop-color="#8b5a2b"/>'
+                + '<stop offset=".6" stop-color="#a06a35"/><stop offset="1" stop-color="#4e2f14"/>'
+                + '</linearGradient></defs>'
+                + '<path d="M252 1170 C 230 1160, 205 1162, 185 1172 L 200 1178 C 225 1172, 245 1174, 258 1178 Z" fill="#5d3a1a"/>'
+                + '<path d="M308 1170 C 330 1160, 355 1162, 375 1172 L 360 1178 C 335 1172, 315 1174, 302 1178 Z" fill="#5d3a1a"/>'
+                + '<line x1="180" y1="1174" x2="380" y2="1174" stroke="#7c4a12" stroke-width="4" stroke-linecap="round"/>'
+                + '<path fill="url(#careerBark)" d="M252 1170 C 258 1060, 250 980, 262 900 C 270 830, 258 760, 268 680 C 276 610, 264 540, 272 460 C 278 390, 268 320, 274 250 C 278 190, 272 130, 276 82 L 288 82 C 286 130, 292 190, 288 250 C 284 320, 294 390, 288 460 C 282 540, 294 610, 286 680 C 278 760, 290 830, 282 900 C 274 980, 284 1060, 308 1170 Z"/>'
+                + '<path d="M272 1150 C 268 1000, 276 850, 270 700 C 266 560, 274 420, 270 280" fill="none" stroke="#4e2f14" stroke-width="2.5" opacity=".55"/>'
+                + '<path d="M290 1150 C 292 1010, 284 860, 290 720 C 294 580, 286 430, 290 300" fill="none" stroke="#6b4423" stroke-width="2" opacity=".5"/>'
+                + '<path d="M280 900 C 278 820, 282 740, 280 660" fill="none" stroke="#3d2410" stroke-width="2" opacity=".45"/>'
+                + '<ellipse cx="281" cy="600" rx="5" ry="8" fill="#4e2f14" opacity=".6"/>'
+                + '<path d="M282 82 C 272 52, 252 32, 226 14" fill="none" stroke="#7ba23f" stroke-width="4" stroke-linecap="round"/>'
+                + '<circle cx="226" cy="14" r="5" fill="#7ba23f"/>'
+                + '</svg>';
+
+            container.innerHTML = treeArt + ordered.map((item, index) => {
+                const num = total - index; // 1 = oldest (bottom leaf), total = newest (top leaf)
+                const period = escapeHtml(readObjProp(item, 'Period'));
+                const title = escapeHtml(readObjProp(item, 'Title') || readObjProp(item, 'Degree'));
+                const center = escapeHtml(readObjProp(item, 'Company') || readObjProp(item, 'Institution'));
+                const rawDesc = String(readObjProp(item, 'Description') || '');
+                const isCurrent = /present/i.test(String(readObjProp(item, 'Period') || ''));
+                const desc = escapeHtml(isCurrent ? toPresentTense(rawDesc) : rawDesc);
+                const tag = item.blockType === 'edu' ? 'Education' : 'Experience';
+
+                return `
+                    <div class="timeline-item timeline-${item.blockType}" data-timeline-type="${item.blockType}">
+                        <div class="timeline-content">
+                            <span class="leaf-num" aria-hidden="true">${num}</span>
+                            <span class="timeline-period">${period}</span>
+                            <h3 class="text-base font-bold">${title}</h3>
+                            <span class="timeline-company text-xs">${center}</span>
+                            <p class="timeline-description text-xs mt-2 leading-relaxed">${desc}</p>
+                            <span class="leaf-tag">${tag}</span>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+
