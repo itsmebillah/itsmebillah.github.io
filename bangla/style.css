@@ -1,42 +1,78 @@
 /* মো. মাসুম বিল্লাহ ব্লগ, সহজ আর পরিষ্কার ডিজাইন */
+:root {
+  --bg: #fbfcfc;
+  --ink: #1f2a33;
+  --muted: #6b7c84;
+  --card: #ffffff;
+  --border: #dfe8e8;
+  --accent: #14919b;
+  --accent-dark: #0f7a83;
+  --accent-soft: #e8f6f6;
+  --code-bg: #eef4f4;
+  --header-bg: #14919b;
+  --nav-bg: #0f7a83;
+  --header-ink: #ffffff;
+  --pre-bg: #0f2a33;
+  --pre-ink: #e8f6f6;
+}
+
+/* Dark theme, switched by the pull cord (shared with the portfolio). */
+html[data-theme="dark"] {
+  --bg: #12181d;
+  --ink: #e6edf0;
+  --muted: #9aa8ad;
+  --card: #1b252b;
+  --border: #2c3a41;
+  --accent: #4ec9d1;
+  --accent-dark: #3aa8b0;
+  --accent-soft: #1a2b30;
+  --code-bg: #22303a;
+  --header-bg: #0e6b73;
+  --nav-bg: #0a565d;
+  --header-ink: #ffffff;
+  --pre-bg: #0a1a20;
+  --pre-ink: #e8f6f6;
+}
+
 * { box-sizing: border-box; }
 body {
   margin: 0;
   font-family: "Noto Sans Bengali", "Hind Siliguri", sans-serif;
   font-size: 18px;
   line-height: 1.8;
-  color: #1f2a33;
-  background: #fbfcfc;
+  color: var(--ink);
+  background: var(--bg);
+  transition: background 0.25s ease, color 0.25s ease;
 }
-a { color: #14919b; text-decoration: none; }
+a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 header {
-  background: #14919b;
-  color: #fff;
+  background: var(--header-bg);
+  color: var(--header-ink);
   padding: 28px 16px 20px;
 }
 header .wrap, main, footer .wrap { max-width: 720px; margin: 0 auto; }
 header h1 { margin: 0 0 4px; font-size: 48px; line-height: 1.25; font-weight: 700; }
-header h1 a { color: #fff; }
+header h1 a { color: var(--header-ink); }
 header p { margin: 0; opacity: 0.95; font-size: 16px; }
-nav { background: #0f7a83; padding: 8px 16px; }
+nav { background: var(--nav-bg); padding: 8px 16px; }
 nav .wrap { max-width: 720px; margin: 0 auto; }
-nav a { color: #fff; margin-right: 20px; font-size: 16px; }
+nav a { color: var(--header-ink); margin-right: 20px; font-size: 16px; }
 main { padding: 28px 16px 40px; }
-h2 { color: #14919b; font-size: 24px; line-height: 1.4; margin: 28px 0 10px; }
+h2 { color: var(--accent); font-size: 24px; line-height: 1.4; margin: 28px 0 10px; }
 h3 { font-size: 20px; margin: 24px 0 8px; }
 p { margin: 0 0 14px; }
 ul, ol { margin: 0 0 16px; padding-left: 24px; }
 li { margin-bottom: 8px; }
 code {
-  background: #eef4f4;
+  background: var(--code-bg);
   padding: 2px 6px;
   border-radius: 4px;
   font-size: 16px;
 }
 pre {
-  background: #0f2a33;
-  color: #e8f6f6;
+  background: var(--pre-bg);
+  color: var(--pre-ink);
   padding: 16px;
   border-radius: 8px;
   overflow-x: auto;
@@ -46,51 +82,51 @@ pre {
 pre code { background: none; padding: 0; color: inherit; }
 .post-list { list-style: none; padding: 0; }
 .post-list li {
-  border: 1px solid #dfe8e8;
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 16px 18px;
   margin-bottom: 16px;
-  background: #fff;
+  background: var(--card);
 }
 .post-list h3 { margin: 0 0 4px; }
-.post-list h3 a { color: #1f2a33; }
-.post-list h3 a:hover { color: #14919b; }
-.date { color: #6b7c84; font-size: 15px; margin: 0 0 6px; }
+.post-list h3 a { color: var(--ink); }
+.post-list h3 a:hover { color: var(--accent); }
+.date { color: var(--muted); font-size: 15px; margin: 0 0 6px; }
 .summary { margin: 0; }
 .checklist {
-  background: #fff;
-  border: 1px solid #dfe8e8;
-  border-left: 4px solid #14919b;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
   border-radius: 8px;
   padding: 14px 18px;
   margin: 0 0 18px;
 }
-.checklist h3 { margin-top: 0; color: #14919b; }
+.checklist h3 { margin-top: 0; color: var(--accent); }
 table {
   width: 100%;
   border-collapse: collapse;
   margin: 0 0 18px;
   font-size: 16px;
-  background: #fff;
+  background: var(--card);
 }
 th, td {
-  border: 1px solid #dfe8e8;
+  border: 1px solid var(--border);
   padding: 10px 12px;
   text-align: left;
   vertical-align: top;
 }
-th { background: #e8f6f6; color: #0f7a83; }
+th { background: var(--accent-soft); color: var(--accent-dark); }
 .note {
-  background: #e8f6f6;
+  background: var(--accent-soft);
   border-radius: 8px;
   padding: 14px 18px;
   margin: 20px 0;
 }
 footer {
-  border-top: 1px solid #dfe8e8;
+  border-top: 1px solid var(--border);
   padding: 20px 16px 28px;
   font-size: 15px;
-  color: #6b7c84;
+  color: var(--muted);
 }
 footer a { margin-right: 14px; }
 @media (max-width: 560px) {

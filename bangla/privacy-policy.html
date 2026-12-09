@@ -3,15 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfcfc">
+<script>
+(function(){var KEY='masumTheme',OLD='portfolio-public-theme',root=document.documentElement,p='system';try{var s=localStorage.getItem(KEY);if(s==='light'||s==='dark'||s==='system'){p=s;}else{var o=localStorage.getItem(OLD);if(o==='light'||o==='dark'||o==='system'){p=o;try{localStorage.setItem(KEY,o);}catch(e){}}}}catch(e){}var r=p==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;root.dataset.themePreference=p;root.dataset.theme=r;})();
+</script>
 <title>প্রাইভেসি পলিসি | মো. মাসুম বিল্লাহ</title>
 <meta name="description" content="মো. মাসুম বিল্লাহ ব্লগের প্রাইভেসি পলিসি: এই সাইট আপনার কোনো তথ্য সংগ্রহ করে না।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/assets/pull-cord/pull-cord.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
+<div class="pull-cord" id="pullCord" data-theme-color-light="#fbfcfc" data-theme-color-dark="#12181d">
+  <canvas class="pull-cord-canvas" id="pullCordCanvas" width="180" height="220" aria-hidden="true"></canvas>
+  <button class="pull-cord-knob" id="pullCordKnob" type="button" aria-label="দিন ও রাতের মাঝে বদলান। টান দিন।" aria-pressed="false"></button>
+</div>
 <header>
   <div class="wrap">
     <h1><a href="index.html">মো. মাসুম বিল্লাহ</a></h1>
@@ -45,5 +54,6 @@
     </p>
   </div>
 </footer>
+<script src="/assets/pull-cord/pull-cord.js" defer></script>
 </body>
 </html>
