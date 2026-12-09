@@ -257,50 +257,50 @@
             }
         }
         .career-tree-preview #experience > .container { max-width: 68rem; }
-        .career-tree-preview .timeline-container { z-index: 0; padding: 2rem 0 0; isolation: isolate; }
-        .career-tree-preview .career-tree-art { position: absolute; inset: 0 auto 0 50%; z-index: 0; display: block; width: 26%; height: 100%; transform: translateX(-50%); object-fit: fill; object-position: center bottom; filter: drop-shadow(0 0 1rem rgba(255, 122, 66, 0.12)); }
-        .career-tree-preview .timeline-container::before {
-            left: 50%;
-            width: 1.15rem;
-            height: calc(100% + 2.8rem);
-            transform: translateX(-50%);
-            border: 1px solid color-mix(in srgb, var(--tree-branch) 70%, transparent);
-            background: linear-gradient(90deg, color-mix(in srgb, var(--tree-branch) 65%, #0b1510), var(--tree-branch) 48%, color-mix(in srgb, var(--tree-branch) 55%, #0b1510));
-            display: none;
-        }
+        .career-tree-preview .timeline-container { z-index: 0; max-width: 720px; padding: 2rem 0 0; isolation: isolate; }
+        /* Real tree trunk (approved demo v3): inline SVG, thick tapered trunk with bark,
+           roots and a young shoot. Branches are drawn by .timeline-item::before so they
+           always line up with their leaf. */
+        .career-tree-preview .career-tree-art { position: absolute; left: 50%; top: 0; z-index: 0; display: block; width: 200px; height: 100%; transform: translateX(-50%); pointer-events: none; }
+        .career-tree-preview .timeline-container::before { display: none; }
         .career-tree-preview .timeline-item { z-index: 1; min-height: 10rem; margin: 0 0 0.8rem; }
-        .career-tree-preview .timeline-item::before { content: ''; position: absolute; top: 52%; z-index: -1; display: block; width: 14%; height: 0.42rem; border: 1px solid rgba(255, 122, 66, 0.34); border-radius: 999px; background: linear-gradient(180deg, #9b541e, #3f291a 48%, #1d3827); box-shadow: 0 0 0.7rem rgba(255, 122, 66, 0.16); }
-        .career-tree-preview .timeline-item::after { content: ''; position: absolute; top: calc(52% - 0.28rem); z-index: 2; width: 0.72rem; height: 0.72rem; border: 2px solid var(--tree-accent); border-radius: 50%; background: #36261a; box-shadow: 0 0 0.65rem rgba(255, 122, 66, 0.6); }
+        /* Branch: thick brown bar from the trunk to the leaf. */
+        .career-tree-preview .timeline-item::before { content: ''; position: absolute; top: 52%; z-index: -1; display: block; width: 13%; height: 0.6rem; border: none; border-radius: 999px; background: linear-gradient(180deg, #8b5a2b, #6b4423); box-shadow: 0 0 0.7rem rgba(139, 90, 43, 0.35); }
+        .career-tree-preview .timeline-item::after { display: none; }
         .career-tree-preview .timeline-item:nth-child(odd)::before { left: 49%; transform: rotate(8deg); transform-origin: left center; }
         .career-tree-preview .timeline-item:nth-child(even)::before { right: 49%; transform: rotate(-8deg); transform-origin: right center; }
-        .career-tree-preview .timeline-item:nth-child(odd)::after { left: calc(50% - 0.36rem); }
-        .career-tree-preview .timeline-item:nth-child(even)::after { right: calc(50% - 0.36rem); }
-        .career-tree-preview .timeline-content { z-index: 2; width: 38%; padding: 1.15rem 1.3rem; border: 1px solid var(--tree-line); border-radius: 6px; background: var(--tree-leaf); color: var(--tree-copy); box-shadow: 0 0.8rem 2rem rgba(8, 24, 16, 0.08); backdrop-filter: blur(10px); }
+        /* Leaf card (approved demo v3): green leaf gradient, leaf-shaped corners, dark text. */
+        .career-tree-preview .timeline-content { z-index: 2; width: 42%; padding: 1.15rem 1.3rem; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 120px 8px 120px 8px; background: linear-gradient(135deg, #7ec850, #4c9a2a 55%, #3d7f22); color: #12230f; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.25); backdrop-filter: none; }
+        .career-tree-preview .timeline-content:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45); }
+        .career-tree-preview .timeline-item:nth-child(even) .timeline-content { border-radius: 8px 120px 8px 120px; }
         .career-tree-preview .timeline-item:nth-child(odd) .timeline-content { margin-right: 0; }
         .career-tree-preview .timeline-item:nth-child(even) .timeline-content { margin-left: 0; }
-        .career-tree-preview .timeline-content::before { content: ''; position: absolute; top: -0.55rem; width: 1.15rem; height: 1.15rem; border: 1px solid var(--tree-line); background: color-mix(in srgb, var(--tree-education) 25%, var(--tree-leaf)); transform: rotate(45deg); }
-        .career-tree-preview .timeline-item:nth-child(odd) .timeline-content::before { right: 1.4rem; }
-        .career-tree-preview .timeline-item:nth-child(even) .timeline-content::before { left: 1.4rem; }
-        .career-tree-preview .timeline-icon { top: 50%; width: 2.2rem; height: 2.2rem; border: 2px solid var(--tree-leaf); background: var(--tree-accent); font-size: 0.85rem; }
-        .career-tree-preview .timeline-edu .timeline-icon { background: var(--tree-education); }
-        .career-tree-preview .timeline-item:nth-child(odd) .timeline-icon { right: -1.1rem; }
-        .career-tree-preview .timeline-item:nth-child(even) .timeline-icon { left: -1.1rem; }
-        .career-tree-preview .timeline-period { border-radius: 4px; background: color-mix(in srgb, var(--tree-accent) 14%, transparent); color: var(--tree-accent); }
-        .career-tree-preview .timeline-edu .timeline-period { background: color-mix(in srgb, var(--tree-education) 14%, transparent); color: var(--tree-education); }
-        .career-tree-preview .timeline-content h3 { color: var(--tree-copy); }
-        .career-tree-preview .timeline-company { color: var(--tree-copy); }
-        .career-tree-preview .timeline-description { color: var(--tree-muted); }
+        .career-tree-preview .timeline-content::before { display: none; }
+        .career-tree-preview .leaf-num { position: absolute; top: -13px; width: 28px; height: 28px; border-radius: 50%; background: #f97316; color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5); border: 2px solid rgba(255, 255, 255, 0.2); }
+        .career-tree-preview .timeline-item:nth-child(odd) .leaf-num { right: 18px; }
+        .career-tree-preview .timeline-item:nth-child(even) .leaf-num { left: 18px; }
+        .career-tree-preview .timeline-period { border-radius: 999px; background: rgba(0, 0, 0, 0.28); color: #eaffea; }
+        .career-tree-preview .timeline-edu .timeline-period { background: rgba(0, 0, 0, 0.28); color: #eaffea; }
+        .career-tree-preview .timeline-content h3 { color: #0d1f0a; }
+        .career-tree-preview .timeline-company { color: #1e3d14; font-weight: 600; }
+        .career-tree-preview .timeline-description { color: #1d3312; }
+        .career-tree-preview .leaf-tag { display: inline-block; margin-top: 9px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #eaffea; background: rgba(0, 0, 0, 0.3); padding: 3px 8px; border-radius: 999px; }
+        .career-tree-preview .timeline-icon { display: none; }
         @media (max-width: 768px) {
             .career-tree-preview #experience { padding-inline: 1rem; }
-            .career-tree-preview .timeline-container::before { left: 1rem; width: 0.75rem; }
-            .career-tree-preview .career-tree-art { left: 0.4rem; width: 3.4rem; transform: none; opacity: 0.78; object-position: left bottom; }
+            /* Two-sided on mobile too: trunk stays centered, leaves alternate left/right. */
+            .career-tree-preview .career-tree-art { left: 50%; width: 120px; transform: translateX(-50%); opacity: 1; }
             .career-tree-preview .timeline-item { min-height: 0; margin-bottom: 1.2rem; }
-            .career-tree-preview .timeline-item::before { left: 1.5rem !important; right: auto !important; width: 3.6rem; transform: rotate(7deg) !important; transform-origin: left center !important; }
-            .career-tree-preview .timeline-item::after { left: 1.25rem !important; right: auto !important; }
+            .career-tree-preview .timeline-item::before { width: 10%; }
+            .career-tree-preview .timeline-item:nth-child(odd)::before { left: 49%; right: auto; transform: rotate(8deg); transform-origin: left center; }
+            .career-tree-preview .timeline-item:nth-child(even)::before { right: 49%; left: auto; transform: rotate(-8deg); transform-origin: right center; }
+            .career-tree-preview .timeline-item::after { display: none; }
             .career-tree-preview .timeline-item:nth-child(odd) .timeline-content,
-            .career-tree-preview .timeline-item:nth-child(even) .timeline-content { width: calc(100% - 4.5rem); margin: 0 0 0 4.5rem; padding: 1rem; }
-            .career-tree-preview .timeline-item:nth-child(odd) .timeline-icon,
-            .career-tree-preview .timeline-item:nth-child(even) .timeline-icon { left: -1.1rem; right: auto; }
+            .career-tree-preview .timeline-item:nth-child(even) .timeline-content { width: 52%; padding: 1rem; }
+            .career-tree-preview .timeline-item:nth-child(odd) .timeline-content { margin-left: auto; margin-right: 0; }
+            .career-tree-preview .timeline-item:nth-child(even) .timeline-content { margin-left: 0; margin-right: auto; }
+            .career-tree-preview .timeline-item:nth-child(odd) .leaf-num { right: 12px; left: auto; }
+            .career-tree-preview .timeline-item:nth-child(even) .leaf-num { left: 12px; right: auto; }
         }
         .project-tag { display: inline-block; background: rgba(255, 107, 53, 0.15); color: #FF8B35; padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.75rem; font-weight: 500; margin-right: 0.5rem; margin-bottom: 0.5rem; }
         .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--overlay); backdrop-filter: blur(10px); z-index: 1000; display: none; overflow-y: auto; padding: 2rem; }
