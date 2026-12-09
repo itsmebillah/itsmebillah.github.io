@@ -84,6 +84,11 @@
                 portfolioLoaderFloorTimer = null;
             }
 
+            // Remember that the loader was shown, so later loads in this
+            // tab session (including navigating back Home from a blog post)
+            // can skip it instead of replaying the full preloader.
+            try { sessionStorage.setItem('portfolioLoaderShown', '1'); } catch (_) {}
+
             portfolioLoaderTaskList.forEach(task => portfolioLoaderTasks.add(task));
             updatePortfolioLoader();
             loader.classList.add('loader-online');
@@ -102,6 +107,24 @@
                 document.body.classList.remove('portfolio-loading');
                 setTimeout(() => loader.style.display = 'none', 500);
             }, 150);
+        }
+
+
+        // Dismiss the preloader immediately when it was already shown once
+        // in this tab session. Called at app start, before the data fetch,
+        // so repeat visitors never watch the loader again. The data pipeline
+        // still runs and completePortfolioLoader() still executes at the end
+        // (it is harmless on an already-hidden loader).
+        function dismissPortfolioLoaderIfShownBefore() {
+            let shownBefore = false;
+            try { shownBefore = sessionStorage.getItem('portfolioLoaderShown') === '1'; } catch (_) {}
+            if (!shownBefore) return;
+            const loader = document.getElementById('loader');
+            if (loader) {
+                loader.style.display = 'none';
+                loader.setAttribute('aria-busy', 'false');
+            }
+            document.body.classList.remove('portfolio-loading');
         }
 
 

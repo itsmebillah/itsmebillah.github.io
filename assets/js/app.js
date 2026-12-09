@@ -1,8 +1,12 @@
         async function initializePortfolioApp() {
             initializePublicTheme();
+            // Repeat visits in the same tab session skip the preloader: the
+            // loader is shown once per session (first visit), then dismissed
+            // immediately on later loads, including navigating back Home from
+            // a blog post. Data still refreshes in the background.
+            if (typeof dismissPortfolioLoaderIfShownBefore === 'function') dismissPortfolioLoaderIfShownBefore();
             if (typeof initializeDataIntelligenceBackground === 'function') initializeDataIntelligenceBackground();
             if (typeof applySEOConfig === 'function') applySEOConfig();
-            if(typeof AOS !== 'undefined') AOS.init({ duration: 1000, once: true });
             
             if(typeof particlesJS !== 'undefined' && document.getElementById('particles-js')) {
                 particlesJS('particles-js', {
@@ -24,11 +28,17 @@
             initializeChatbotEngine();
             updatePortfolioLoader('ai');
 
-            await loadDataPipelineStream();
+            // The loader must always be dismissed, even if the data pipeline
+            // throws: without this, a failed fetch left the loader stuck at
+            // 70% forever for first-time visitors.
+            try {
+                await loadDataPipelineStream();
+            } finally {
+                completePortfolioLoader();
+            }
             replaceFontAwesomeIcons();
             initializeMobileNavigation();
             initializeFormSubmission();
-            completePortfolioLoader();
         }
 
         function bootstrapPortfolioApp() {

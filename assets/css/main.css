@@ -62,6 +62,29 @@
         ::-webkit-scrollbar-thumb { background: linear-gradient(45deg, #FF6B35, #FF8B35); border-radius: 10px; }
         .glass { background: var(--surface); backdrop-filter: blur(12px); border: 1px solid var(--line-soft); }
         .gradient-text { background: linear-gradient(45deg, #FF6B35, #FF8B35, #FF6B9D); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        /* Certificate card overlay text must stay white in BOTH themes: the
+           overlay sits on a dark gradient, so light-mode body text color
+           (near-black) would be unreadable on it. These rules do not depend
+           on Tailwind's runtime class generation. */
+        .cert-overlay h3 { color: #ffffff; }
+        .cert-overlay p { color: rgba(255, 255, 255, 0.85); }
+        /* Navbar links: keep a clear, high-contrast hover/focus state in
+           both themes (previously the hover state could look dark/blurry
+           against the glass background in dark mode). */
+        nav a[data-feature-nav] { border-radius: 0.6rem; padding: 0.35rem 0.55rem; }
+        nav a[data-feature-nav]:hover, nav a[data-feature-nav]:focus-visible { color: #ffffff; background: rgba(255, 107, 53, 0.16); outline: none; }
+        nav a[data-feature-nav].active { color: #ffffff; background: rgba(255, 107, 53, 0.22); }
+        /* Image loading placeholder: a dark gradient instead of a flat
+           grey/white box, so lazy-loaded thumbnails do not flash as an
+           empty grey rectangle while the image is still loading. */
+        .img-loading-bg { background: linear-gradient(135deg, #1e293b 0%, #0f172a 55%, #1e293b 100%); }
+        /* Chatbot typing indicator: three bouncing dots so it is obvious
+           the assistant is working (the old text-only indicator was easy
+           to miss). */
+        .typing-dots span { display: inline-block; animation: typing-bounce 1.2s infinite; font-weight: 700; }
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing-bounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.4; } 30% { transform: translateY(-3px); opacity: 1; } }
         @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
         .floating { animation: float 6s ease-in-out infinite; }
         .magnetic-btn { transition: all 0.3s ease; cursor: pointer; }

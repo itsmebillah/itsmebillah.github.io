@@ -21,10 +21,21 @@
             return params;
         };
 
+        // Fetch with a hard timeout so a hung Apps Script request cannot
+        // leave the loader stuck forever (the old code used a bare fetch;
+        // the loader's progress floor caps at 70%, so a hang looked like a
+        // frozen 70% loader). 25s covers Apps Script cold starts (10-25s).
+        const PORTFOLIO_FETCH_TIMEOUT_MS = 25000;
+        function fetchWithTimeout(url) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), PORTFOLIO_FETCH_TIMEOUT_MS);
+            return fetch(url, { signal: controller.signal }).finally(() => clearTimeout(timer));
+        }
+
         const portfolioDataRequest = (() => {
             try {
                 const requestParams = new URLSearchParams(portfolioVisitParams());
-                const p = fetch(`${GAS_API_URL}?${requestParams.toString()}`);
+                const p = fetchWithTimeout(`${GAS_API_URL}?${requestParams.toString()}`);
                 // Prevent an unhandled-rejection warning if this promise is
                 // never awaited; awaiting it later still observes rejections.
                 p.catch(() => {});
@@ -103,7 +114,7 @@
                 try {
                     const response = portfolioDataRequest
                         ? await portfolioDataRequest
-                        : await fetch(`${GAS_API_URL}?${new URLSearchParams(portfolioVisitParams()).toString()}`);
+                        : await fetchWithTimeout(`${GAS_API_URL}?${new URLSearchParams(portfolioVisitParams()).toString()}`);
                     if (!response.ok) throw new Error(`Portfolio API request failed with status ${response.status}`);
                     updatePortfolioLoader('apps');
                     let result = await response.json();
@@ -121,7 +132,16 @@
                     console.error('Data pipeline stream sync failure:', error);
                     const cached = cachedFirst || readLastKnownGood();
                     if (cached) {
-                        applyPayload(cached.data);
+                        // Guard the fallback render too: a cached payload
+                        // that is present but incompatible must not throw
+                        // out of here and leave the loader stuck.
+                        try {
+                            applyPayload(cached.data);
+                        } catch (applyError) {
+                            console.error('Cached payload render failure:', applyError);
+                            showUnavailableState();
+                            return;
+                        }
                         updatePortfolioLoader('apps');
                         updatePortfolioLoader('sheets');
                     } else {

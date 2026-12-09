@@ -50,11 +50,11 @@
   ],
   "pages": [
     {
-      "title": "What is Business Inteligence?",
-      "slug": "what-is-business-inteligence",
-      "url": "/blog/what-is-business-inteligence/",
-      "output": "blog/what-is-business-inteligence/index.html",
-      "category": "Business Intelligence",
+      "title": "Wealth OS – A Modern Personal Wealth Intelligence Platform Built with Next.js, Supabase & Vercel",
+      "slug": "wealth-os-personal-wealth-intelligence-platform",
+      "url": "/blog/wealth-os-personal-wealth-intelligence-platform/",
+      "output": "blog/wealth-os-personal-wealth-intelligence-platform/index.html",
+      "category": "FinTech",
       "published": true
     },
     {
@@ -79,6 +79,14 @@
       "url": "/blog/pt-cpi-sales-target-gap-analytics-portal/",
       "output": "blog/pt-cpi-sales-target-gap-analytics-portal/index.html",
       "category": "Automation & Business Intelligence",
+      "published": true
+    },
+    {
+      "title": "Revenue Optimization & Customer Segmentation for a Telecom Giant",
+      "slug": "telecom-revenue-optimization-case-study",
+      "url": "/blog/telecom-revenue-optimization-case-study/",
+      "output": "blog/telecom-revenue-optimization-case-study/index.html",
+      "category": "Data Analytics",
       "published": true
     },
     {
@@ -122,11 +130,11 @@
       "published": true
     },
     {
-      "title": "Wealth OS – A Modern Personal Wealth Intelligence Platform Built with Next.js, Supabase & Vercel",
-      "slug": "wealth-os-personal-wealth-intelligence-platform",
-      "url": "/blog/wealth-os-personal-wealth-intelligence-platform/",
-      "output": "blog/wealth-os-personal-wealth-intelligence-platform/index.html",
-      "category": "FinTech",
+      "title": "What is Business Intelligence?",
+      "slug": "what-is-business-inteligence",
+      "url": "/blog/what-is-business-inteligence/",
+      "output": "blog/what-is-business-inteligence/index.html",
+      "category": "Business Intelligence",
       "published": true
     }
   ]
