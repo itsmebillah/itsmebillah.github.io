@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://itsmebillah.github.io/sitemap.xml
+Sitemap: https://itsmebillah.github.io/bangla/sitemap.xml

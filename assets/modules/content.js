@@ -29,9 +29,27 @@ function applyPortfolioContent(payload) {
 
     const footer = document.getElementById('portfolioFooter');
     if (footer) {
+        // Copyright line plus quick social links (the footer used to be a
+        // bare name/year). Social URLs come from the profile when present,
+        // with the known profile URLs as fallback. A configured footer_text
+        // (if the Sheet provides one) still wins over the built footer.
         const configured = readObjProp(config, 'footer_text');
-        const name = readObjProp(profile, 'Name');
-        footer.textContent = configured || [new Date().getFullYear(), name].filter(Boolean).join(' ');
+        if (configured) {
+            footer.textContent = configured;
+        } else {
+            const name = readObjProp(profile, 'Name') || 'Md. Masum Billah';
+            const year = new Date().getFullYear();
+            const linkedIn = sanitizeUrl(readObjProp(profile, 'LinkedIn')) || 'https://www.linkedin.com/in/itsmebillah';
+            const github = sanitizeUrl(readObjProp(profile, 'GitHub')) || 'https://github.com/itsmebillah';
+            const medium = sanitizeUrl(readObjProp(profile, 'Medium')) || 'https://medium.com/@itsmebillah';
+            footer.innerHTML = `
+                <div>&copy; ${year} ${escapeHtml(name)}. All rights reserved. &middot; Turning data into intelligence.</div>
+                <div class="mt-3 flex items-center justify-center gap-5 text-base">
+                    <a href="${escapeHtml(linkedIn)}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition" aria-label="LinkedIn profile"><i class="fab fa-linkedin"></i></a>
+                    <a href="${escapeHtml(github)}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition" aria-label="GitHub profile"><i class="fab fa-github"></i></a>
+                    <a href="${escapeHtml(medium)}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition" aria-label="Medium profile"><i class="fab fa-medium"></i></a>
+                </div>`;
+        }
     }
 
     if (typeof applySEOConfig === 'function') applySEOConfig(buildPortfolioSEO(profile, config, payload.skills || []));

@@ -19,7 +19,11 @@
             };
 
             const mapSkill = s => {
-                const name = escapeHtml(readObjProp(s, 'Name'));
+                // The source data spells the product "Google Sheet"; the
+                // product name is "Google Sheets". Normalize it here so the
+                // rendered skill list is always spelled correctly.
+                const rawName = String(readObjProp(s, 'Name') || '');
+                const name = escapeHtml(rawName.trim().toLowerCase() === 'google sheet' ? 'Google Sheets' : rawName);
                 const level = sanitizePercent(readObjProp(s, 'Level') || 0);
                 const cat = escapeHtml(readObjProp(s, 'Category'));
                 return `

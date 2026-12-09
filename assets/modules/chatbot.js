@@ -22,7 +22,7 @@
 
                 const typingIndicator = document.createElement('div');
                 typingIndicator.className = "flex";
-                typingIndicator.innerHTML = `<div class="bg-white/5 text-gray-500 px-4 py-2 rounded-2xl animate-pulse text-[11px]">Agent executing context lookup...</div>`;
+                typingIndicator.innerHTML = `<div class="bg-white/10 text-gray-300 px-4 py-2.5 rounded-2xl text-xs flex items-center gap-2"><span class="typing-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span><span>Masum AI is typing&hellip;</span></div>`;
                 msgs.appendChild(typingIndicator);
                 msgs.scrollTop = msgs.scrollHeight;
 
@@ -35,7 +35,18 @@
                         message,
                         clientId: getPortfolioClientId()
                     });
-                    const response = await fetch(`${chatEndpoint}?${chatParams.toString()}`);
+                    // The chat request used to hang forever when the backend
+                    // was slow, leaving the typing indicator on screen with
+                    // no reply. Time out after 30s so the user gets an
+                    // error message instead of silence.
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), 30000);
+                    let response;
+                    try {
+                        response = await fetch(`${chatEndpoint}?${chatParams.toString()}`, { signal: controller.signal });
+                    } finally {
+                        clearTimeout(timeoutId);
+                    }
                     if (!response.ok) throw new Error(`Chat API request failed with status ${response.status}`);
 
                     const result = await response.json();

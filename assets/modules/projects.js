@@ -3,6 +3,45 @@
             const otherContainer = document.getElementById('otherProjectsContainer');
             if(!projects || projects.length === 0) return;
 
+            // The source data carries raw GitHub repository names for some
+            // projects ("company-hub", "Sales_Report_Reminder"). Display a
+            // proper human-readable title instead of the raw repo slug.
+            const projectDisplayNames = {
+                'company-hub': 'Company Hub',
+                'reyon-online': 'Reyon Online',
+                'sales_report_reminder': 'Sales Report Reminder',
+                'sales-dashboard': 'Sales Dashboard',
+                'itsmebillah.github.io': 'Portfolio Website'
+            };
+            const displayProjectName = raw => {
+                const value = String(raw || '').trim();
+                const key = value.toLowerCase();
+                if (projectDisplayNames[key]) return projectDisplayNames[key];
+                return value.replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+            };
+            // Tags arrive lowercase from the source data ("javascript",
+            // "app script"). Present them consistently, keeping known
+            // acronyms and product names spelled correctly.
+            const tagDisplayNames = {
+                'app script': 'Apps Script', 'appscript': 'Apps Script',
+                'google apps script': 'Google Apps Script',
+                'sql': 'SQL', 'api': 'API', 'html': 'HTML', 'css': 'CSS',
+                'javascript': 'JavaScript', 'js': 'JavaScript',
+                'power bi': 'Power BI', 'powerbi': 'Power BI',
+                'google sheets': 'Google Sheets', 'google sheet': 'Google Sheets',
+                'excel': 'Excel', 'python': 'Python', 'github': 'GitHub'
+            };
+            const formatProjectTag = raw => {
+                const value = String(raw || '').trim();
+                const key = value.toLowerCase();
+                if (tagDisplayNames[key]) return tagDisplayNames[key];
+                return value.replace(/\b\w/g, c => c.toUpperCase());
+            };
+            const formatTagList = tags => {
+                const list = Array.isArray(tags) ? tags : String(tags || '').split(',').filter(Boolean);
+                return list.map(t => formatProjectTag(String(t).trim())).filter(Boolean);
+            };
+
             const projectValue = (project, modernKey, legacyKey) => {
                 const modern = readObjProp(project, modernKey);
                 return modern !== '' && modern !== undefined && modern !== null
@@ -20,8 +59,14 @@
             const featured = ordered.filter(isFeatured);
             const others = ordered.filter(project => !isFeatured(project));
             const projectImage = (project, classes, width, height) => {
-                const name = escapeHtml(projectValue(project, 'title', 'Name'));
-                const image = sanitizeUrl(projectValue(project, 'image', 'Image'), { image: true, allowImageData: true });
+                const name = escapeHtml(displayProjectName(projectValue(project, 'title', 'Name')));
+                const rawImage = String(projectValue(project, 'image', 'Image') || '');
+                // GitHub's default OpenGraph card (opengraph.githubassets.com)
+                // is not a project screenshot; showing it misrepresents the
+                // project, so treat it as "no image" and show the fallback.
+                const image = /opengraph\.githubassets\.com/i.test(rawImage)
+                    ? ''
+                    : sanitizeUrl(rawImage, { image: true, allowImageData: true });
                 const alt = escapeHtml(projectValue(project, 'imageAlt') || `${projectValue(project, 'title', 'Name')} project preview`);
                 if (!image) return `<div class="${classes} project-image-fallback border border-white/10 bg-white/5 flex items-center justify-center text-gray-500 text-xs">Project preview unavailable</div>`;
                 return `<div class="relative"><img loading="lazy" decoding="async" width="${width}" height="${height}" class="${classes}" alt="${alt}" data-project-image data-project-src="${escapeHtml(image)}"><div class="${classes} project-image-fallback hidden border border-white/10 bg-white/5 items-center justify-center text-gray-500 text-xs" aria-hidden="true">Project preview unavailable</div></div>`;
@@ -29,10 +74,9 @@
 
             if(featContainer) {
                 featContainer.innerHTML = featured.map(p => {
-                    const name = escapeHtml(projectValue(p, 'title', 'Name'));
+                    const name = escapeHtml(displayProjectName(projectValue(p, 'title', 'Name')));
                     const desc = escapeHtml(projectValue(p, 'description', 'Description'));
-                    const tags = projectValue(p, 'techStack', 'Tags');
-                    const tagList = Array.isArray(tags) ? tags : String(tags || '').split(',').filter(Boolean);
+                    const tagList = formatTagList(projectValue(p, 'techStack', 'Tags'));
                     const live = sanitizeUrl(projectValue(p, 'demoUrl', 'LiveURL'));
                     const git = sanitizeUrl(projectValue(p, 'url', 'GitHubURL'));
 
@@ -58,10 +102,9 @@
 
             if(otherContainer) {
                 otherContainer.innerHTML = others.map(p => {
-                    const name = escapeHtml(projectValue(p, 'title', 'Name'));
+                    const name = escapeHtml(displayProjectName(projectValue(p, 'title', 'Name')));
                     const desc = escapeHtml(projectValue(p, 'description', 'Description'));
-                    const tags = projectValue(p, 'techStack', 'Tags');
-                    const tagList = Array.isArray(tags) ? tags : String(tags || '').split(',').filter(Boolean);
+                    const tagList = formatTagList(projectValue(p, 'techStack', 'Tags'));
                     const live = sanitizeUrl(projectValue(p, 'demoUrl', 'LiveURL'));
                     const git = sanitizeUrl(projectValue(p, 'url', 'GitHubURL'));
 

@@ -13,7 +13,7 @@
                         <div class="relative h-48 overflow-hidden">
                             ${img ? `<img src="${escapeHtml(img)}" loading="lazy" decoding="async" width="400" height="192" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="${name} certificate from ${org}">` : '<div class="w-full h-full bg-white/5 flex items-center justify-center text-gray-500 text-xs">Certificate image unavailable</div>'}
                             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent flex flex-col justify-end p-4">
-                                <div class="bg-black/65 rounded-xl px-3 py-2 backdrop-blur-[2px]">
+                                <div class="cert-overlay bg-black/65 rounded-xl px-3 py-2 backdrop-blur-[2px]">
                                     <h3 class="text-white font-bold text-sm leading-snug [text-shadow:0_1px_4px_rgba(0,0,0,0.95)]">${name}</h3>
                                     <p class="text-gray-300 text-[11px] mt-0.5 [text-shadow:0_1px_3px_rgba(0,0,0,0.9)]">${org}</p>
                                 </div>
