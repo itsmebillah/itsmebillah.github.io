@@ -8,18 +8,25 @@
             // leading verbs of each clause for roles whose period includes
             // "Present". Past roles are left untouched.
             const presentTenseVerbs = {
-                prepared: 'Prepare', analyzed: 'Analyze', built: 'Build', managed: 'Manage',
-                automated: 'Automate', created: 'Create', developed: 'Develop', designed: 'Design',
-                led: 'Lead', delivered: 'Deliver', improved: 'Improve', handled: 'Handle',
-                maintained: 'Maintain', coordinated: 'Coordinate', generated: 'Generate',
-                implemented: 'Implement', optimized: 'Optimize', monitored: 'Monitor',
-                supported: 'Support', processed: 'Process', reviewed: 'Review', tracked: 'Track',
-                validated: 'Validate', owned: 'Own', drove: 'Drive', ran: 'Run'
+                prepared: 'prepare', analyzed: 'analyze', built: 'build', managed: 'manage',
+                automated: 'automate', created: 'create', developed: 'develop', designed: 'design',
+                led: 'lead', delivered: 'deliver', improved: 'improve', handled: 'handle',
+                maintained: 'maintain', coordinated: 'coordinate', generated: 'generate',
+                implemented: 'implement', optimized: 'optimize', monitored: 'monitor',
+                supported: 'support', processed: 'process', reviewed: 'review', tracked: 'track',
+                validated: 'validate', owned: 'own', drove: 'drive', ran: 'run'
             };
-            const toPresentTense = desc => String(desc || '').replace(/(^|,\s*|\band\s+)([A-Za-z]+)/g, (match, sep, word) => {
-                const lower = word.toLowerCase();
-                return presentTenseVerbs[lower] ? sep + presentTenseVerbs[lower] : match;
-            });
+            // Match the leading verb of each clause, including after ", and "
+            // (the old pattern captured "and" and skipped the verb after it).
+            // Verbs stay lowercase; only the first letter of the whole
+            // description is capitalized, so mid-sentence verbs read naturally.
+            const toPresentTense = desc => {
+                const converted = String(desc || '').replace(/(^|,\s*(?:and\s+)?|\band\s+)([A-Za-z]+)/g, (match, sep, word) => {
+                    const lower = word.toLowerCase();
+                    return presentTenseVerbs[lower] ? sep + presentTenseVerbs[lower] : match;
+                });
+                return converted ? converted.charAt(0).toUpperCase() + converted.slice(1) : converted;
+            };
 
             const unifiedList = [];
             if(exp) exp.forEach(i => unifiedList.push({...i, blockType: 'exp'}));

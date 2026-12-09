@@ -4,6 +4,30 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (() => {
+            const storageKey = 'masumTheme';
+            const legacyKey = 'portfolio-public-theme';
+            let preference = 'system';
+            try {
+                const saved = localStorage.getItem(storageKey);
+                if (saved === 'light' || saved === 'dark' || saved === 'system') {
+                    preference = saved;
+                } else {
+                    const old = localStorage.getItem(legacyKey);
+                    if (old === 'light' || old === 'dark' || old === 'system') {
+                        preference = old;
+                        try { localStorage.setItem(storageKey, old); } catch (_) {}
+                    }
+                }
+            } catch (_) {}
+            const resolved = preference === 'system'
+                ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                : preference;
+            document.documentElement.dataset.themePreference = preference;
+            document.documentElement.dataset.theme = resolved;
+        })();
+    </script>
     <title>Revenue Optimization &amp; Customer Segmentation for a Telecom...</title>
 <meta name="description" content="A comprehensive case study detailing how advanced data analytics, SQL, and Python were leveraged to optimize revenue streams and segment customer base for a...">
 <meta name="keywords" content="Data Analytics, Revenue, Optimization, Customer, Segmentation, for, Telecom, Giant, Business Intelligence, Data Analysis, Dashboard, Portfolio">
@@ -19,8 +43,8 @@
 <meta property="og:description" content="A comprehensive case study detailing how advanced data analytics, SQL, and Python were leveraged to optimize revenue streams and segment customer base for a...">
 <meta property="og:url" content="https://itsmebillah.github.io/blog/telecom-revenue-optimization-case-study/">
 <meta property="og:site_name" content="Md Masum Billah Portfolio">
-<meta property="og:image" content="https://www.subex.com/wp-content/uploads/2024/10/Customer-Segmentation-in-the-Telecom-Industry.jpg">
-<meta property="og:image:secure_url" content="https://www.subex.com/wp-content/uploads/2024/10/Customer-Segmentation-in-the-Telecom-Industry.jpg">
+<meta property="og:image" content="https://itsmebillah.github.io/assets/images/telecom-revenue.jpg">
+<meta property="og:image:secure_url" content="https://itsmebillah.github.io/assets/images/telecom-revenue.jpg">
 <meta property="og:image:alt" content="Revenue Optimization &amp; Customer Segmentation for a Telecom... featured image">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,7 +56,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Revenue Optimization &amp; Customer Segmentation for a Telecom...">
 <meta name="twitter:description" content="A comprehensive case study detailing how advanced data analytics, SQL, and Python were leveraged to optimize revenue streams and segment customer base for a...">
-<meta name="twitter:image" content="https://www.subex.com/wp-content/uploads/2024/10/Customer-Segmentation-in-the-Telecom-Industry.jpg">
+<meta name="twitter:image" content="https://itsmebillah.github.io/assets/images/telecom-revenue.jpg">
 <meta name="twitter:image:alt" content="Revenue Optimization &amp; Customer Segmentation for a Telecom... featured image">
 
 <script type="application/ld+json" id="blog-structured-data">{
@@ -56,7 +80,7 @@
       "headline": "Revenue Optimization & Customer Segmentation for a Telecom...",
       "description": "A comprehensive case study detailing how advanced data analytics, SQL, and Python were leveraged to optimize revenue streams and segment customer base for a...",
       "image": [
-        "https://www.subex.com/wp-content/uploads/2024/10/Customer-Segmentation-in-the-Telecom-Industry.jpg"
+        "https://itsmebillah.github.io/assets/images/telecom-revenue.jpg"
       ],
       "author": {
         "@type": "Person",
@@ -154,6 +178,18 @@
     </style>
 </head>
 <body>
+    <nav class="blog-topnav" aria-label="Primary navigation">
+        <div class="blog-topnav-inner">
+            <a href="/" class="blog-topnav-brand gradient-text">Md. Masum Billah</a>
+            <div class="blog-topnav-links">
+                <a href="/">Home</a>
+                <a href="/blog/">Case Studies</a>
+                <a href="/bangla/">বাংলা ব্লগ</a>
+                <a href="/#experience">Experience</a>
+                <a href="/#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
     <main class="article-shell" id="blog-page" data-blog-slug="telecom-revenue-optimization-case-study" data-blog-category="Data Analytics">
         <article class="article-container">
             <nav class="mb-8 text-xs text-gray-400" aria-label="Breadcrumb">
@@ -178,7 +214,7 @@
                     <span>3 min read</span>
                 </div>
                 <figure>
-                    <img class="article-hero-image" src="https://www.subex.com/wp-content/uploads/2024/10/Customer-Segmentation-in-the-Telecom-Industry.jpg" alt="Revenue Optimization &amp; Customer Segmentation for a Telecom Giant featured image" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high">
+                    <img class="article-hero-image" src="/assets/images/telecom-revenue.jpg" alt="Revenue Optimization &amp; Customer Segmentation for a Telecom Giant featured image" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high">
                 </figure>
             </header>
 

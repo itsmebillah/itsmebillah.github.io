@@ -4,6 +4,30 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (() => {
+            const storageKey = 'masumTheme';
+            const legacyKey = 'portfolio-public-theme';
+            let preference = 'system';
+            try {
+                const saved = localStorage.getItem(storageKey);
+                if (saved === 'light' || saved === 'dark' || saved === 'system') {
+                    preference = saved;
+                } else {
+                    const old = localStorage.getItem(legacyKey);
+                    if (old === 'light' || old === 'dark' || old === 'system') {
+                        preference = old;
+                        try { localStorage.setItem(storageKey, old); } catch (_) {}
+                    }
+                }
+            } catch (_) {}
+            const resolved = preference === 'system'
+                ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                : preference;
+            document.documentElement.dataset.themePreference = preference;
+            document.documentElement.dataset.theme = resolved;
+        })();
+    </script>
     <title>PT CPI Sales Target &amp; Gap Analytics Portal</title>
 <meta name="description" content="A cloud-based sales target management and analytics platform built with Google Apps Script and Google Sheets. The system enables hierarchical target submission,...">
 <meta name="keywords" content="Automation &amp; Business Intelligence, CPI, Sales, Target, Gap, Analytics, Portal, Business Intelligence, Data Analysis, Dashboard, Portfolio">
@@ -153,6 +177,18 @@
     </style>
 </head>
 <body>
+    <nav class="blog-topnav" aria-label="Primary navigation">
+        <div class="blog-topnav-inner">
+            <a href="/" class="blog-topnav-brand gradient-text">Md. Masum Billah</a>
+            <div class="blog-topnav-links">
+                <a href="/">Home</a>
+                <a href="/blog/">Case Studies</a>
+                <a href="/bangla/">বাংলা ব্লগ</a>
+                <a href="/#experience">Experience</a>
+                <a href="/#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
     <main class="article-shell" id="blog-page" data-blog-slug="pt-cpi-sales-target-gap-analytics-portal" data-blog-category="Automation &amp; Business Intelligence">
         <article class="article-container">
             <nav class="mb-8 text-xs text-gray-400" aria-label="Breadcrumb">

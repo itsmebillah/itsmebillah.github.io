@@ -4,6 +4,30 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (() => {
+            const storageKey = 'masumTheme';
+            const legacyKey = 'portfolio-public-theme';
+            let preference = 'system';
+            try {
+                const saved = localStorage.getItem(storageKey);
+                if (saved === 'light' || saved === 'dark' || saved === 'system') {
+                    preference = saved;
+                } else {
+                    const old = localStorage.getItem(legacyKey);
+                    if (old === 'light' || old === 'dark' || old === 'system') {
+                        preference = old;
+                        try { localStorage.setItem(storageKey, old); } catch (_) {}
+                    }
+                }
+            } catch (_) {}
+            const resolved = preference === 'system'
+                ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                : preference;
+            document.documentElement.dataset.themePreference = preference;
+            document.documentElement.dataset.theme = resolved;
+        })();
+    </script>
     <title>Case Studies | Md Masum Billah</title>
     <meta name="description" content="Explore published data analytics, business intelligence, and automation case studies by Md. Masum Billah.">
     <meta name="keywords" content="Md Masum Billah blog, data analytics case studies, business intelligence case studies, automation case studies, Power BI, SQL">
@@ -144,6 +168,18 @@
     </style>
 </head>
 <body>
+    <nav class="blog-topnav" aria-label="Primary navigation">
+        <div class="blog-topnav-inner">
+            <a href="/" class="blog-topnav-brand gradient-text">Md. Masum Billah</a>
+            <div class="blog-topnav-links">
+                <a href="/">Home</a>
+                <a href="/blog/">Case Studies</a>
+                <a href="/bangla/">বাংলা ব্লগ</a>
+                <a href="/#experience">Experience</a>
+                <a href="/#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
     <main class="blog-index-shell" id="blog-index">
         <section class="blog-index-container">
             <nav class="mb-8 text-xs text-gray-400" aria-label="Breadcrumb">
@@ -233,7 +269,7 @@
         </div>
     </a>
 <a class="article-card-link glass rounded-2xl overflow-hidden border border-white/5 hover:border-orange-500/30 transition" href="./telecom-revenue-optimization-case-study/">
-        <img src="https://www.subex.com/wp-content/uploads/2024/10/Customer-Segmentation-in-the-Telecom-Industry.jpg" alt="Revenue Optimization &amp; Customer Segmentation for a Telecom Giant thumbnail" loading="lazy" decoding="async" width="600" height="338" class="h-44 w-full object-cover">
+        <img src="/assets/images/telecom-revenue.jpg" alt="Revenue Optimization &amp; Customer Segmentation for a Telecom Giant thumbnail" loading="lazy" decoding="async" width="600" height="338" class="h-44 w-full object-cover">
         <div class="p-5">
             <span class="text-[10px] font-bold uppercase tracking-wider text-orange-400">Data Analytics</span>
             <h2 class="mt-2 text-lg font-bold text-white leading-snug">Revenue Optimization &amp; Customer Segmentation for a Telecom Giant</h2>
