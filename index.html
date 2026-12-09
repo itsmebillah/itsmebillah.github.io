@@ -18,16 +18,26 @@
     <meta name="color-scheme" content="light dark">
     <script>
         (() => {
-            const storageKey = 'portfolio-public-theme';
+            const storageKey = 'masumTheme';
+            const legacyKey = 'portfolio-public-theme';
             let preference = 'system';
             try {
                 const saved = localStorage.getItem(storageKey);
-                if (saved === 'light' || saved === 'dark' || saved === 'system') preference = saved;
+                if (saved === 'light' || saved === 'dark' || saved === 'system') {
+                    preference = saved;
+                } else {
+                    const old = localStorage.getItem(legacyKey);
+                    if (old === 'light' || old === 'dark' || old === 'system') {
+                        preference = old;
+                        try { localStorage.setItem(storageKey, old); } catch (_) {}
+                    }
+                }
             } catch (_) {}
+            const resolved = preference === 'system'
+                ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                : preference;
             document.documentElement.dataset.themePreference = preference;
-            if (preference === 'light' || preference === 'dark') {
-                document.documentElement.dataset.theme = preference;
-            }
+            document.documentElement.dataset.theme = resolved;
         })();
     </script>
     <link rel="dns-prefetch" href="//script.googleusercontent.com">
@@ -158,8 +168,14 @@
     
         <link rel="preload" href="assets/css/main.css" as="style">
     <link href="assets/css/main.css?v=20260810.24" rel="stylesheet">
+    <link href="/assets/pull-cord/pull-cord.css" rel="stylesheet">
 </head>
 <body class="portfolio-loading">
+
+    <div class="pull-cord" id="pullCord" data-theme-color-light="#F6F8F7" data-theme-color-dark="#0B1120">
+  <canvas class="pull-cord-canvas" id="pullCordCanvas" width="180" height="220" aria-hidden="true"></canvas>
+  <button class="pull-cord-knob" id="pullCordKnob" type="button" aria-label="Pull to switch between day and night." aria-pressed="false"></button>
+</div>
 
     <div data-component="components/loader.html"></div>
     <div data-component="components/particles.html"></div>
@@ -201,5 +217,6 @@
     <script src="assets/modules/contact.js?v=20260809.4" defer></script>
     <script src="assets/modules/content.js?v=20260809.4" defer></script>
     <script src="assets/js/app.js?v=20260809.4" defer></script>
+    <script src="/assets/pull-cord/pull-cord.js" defer></script>
 </body>
 </html>
