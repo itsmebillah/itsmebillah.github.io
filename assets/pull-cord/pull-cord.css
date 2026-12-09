@@ -1,0 +1,69 @@
+/* Pull-cord day/night switch, shared by the portfolio and the Bangla blog.
+   A cord hangs from the top-right of the page. The knob can be dragged
+   freely in any direction inside its zone; pull it far enough in any
+   direction (or just click it) to switch between day and night. */
+
+.pull-cord {
+  position: fixed;
+  top: 0;
+  right: max(18px, calc((100vw - 1100px) / 2 + 18px));
+  width: 180px;
+  height: 220px;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.pull-cord-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.pull-cord-knob {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  padding: 0;
+  border: 1px solid rgba(34, 48, 31, 0.35);
+  background: radial-gradient(circle at 35% 30%, #fdfdf8, #cfd4c6 70%, #a9b09c);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.pull-cord-knob:active {
+  cursor: grabbing;
+}
+
+.pull-cord-knob:focus-visible {
+  outline: 2px solid #14919b;
+  outline-offset: 2px;
+}
+
+/* Night: the knob turns warm and golden, like a lamp left on. */
+html[data-theme="dark"] .pull-cord-knob {
+  background: radial-gradient(circle at 35% 30%, #ffe9a8, #e8b64c 70%, #b57f22);
+  border-color: rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 640px) {
+  .pull-cord {
+    width: 140px;
+    height: 180px;
+    right: 12px;
+  }
+  .pull-cord-knob {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pull-cord-knob {
+    transition: none;
+  }
+}

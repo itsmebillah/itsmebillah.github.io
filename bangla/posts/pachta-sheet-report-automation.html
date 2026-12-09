@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfcfc">
+<script>
+(function(){var KEY='masumTheme',OLD='portfolio-public-theme',root=document.documentElement,p='system';try{var s=localStorage.getItem(KEY);if(s==='light'||s==='dark'||s==='system'){p=s;}else{var o=localStorage.getItem(OLD);if(o==='light'||o==='dark'||o==='system'){p=o;try{localStorage.setItem(KEY,o);}catch(e){}}}}catch(e){}var r=p==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;root.dataset.themePreference=p;root.dataset.theme=r;})();
+</script>
 <title>পাঁচটা শিট থেকে রিপোর্ট বানাতে দুই ঘণ্টা যেত, এখন সেটা নিজে থেকেই হয় | মো. মাসুম বিল্লাহ</title>
 <meta name="description" content="সকালে অফিসে এসে কম্পিউটার খুললেই প্রথম কাজটা একই, পাঁচটা শিট খোলা, কপি করা, পেস্ট করা। এই কাজটা শেষ হতে হতে দুই ঘণ্টা পার হয়ে যেত। একটা অটোমেশনের পর সেই কাজ নিজে থেকে হয়।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="/assets/pull-cord/pull-cord.css">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://itsmebillah.github.io/bangla/posts/pachta-sheet-report-automation.html">
 <meta property="og:title" content="পাঁচটা শিট থেকে রিপোর্ট বানাতে দুই ঘণ্টা যেত, এখন সেটা নিজে থেকেই হয় | মো. মাসুম বিল্লাহ">
@@ -22,6 +27,10 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"পাঁচটা শিট থেকে রিপোর্ট বানাতে দুই ঘণ্টা যেত, এখন সেটা নিজে থেকেই হয় | মো. মাসুম বিল্লাহ","description":"সকালে অফিসে এসে কম্পিউটার খুললেই প্রথম কাজটা একই, পাঁচটা শিট খোলা, কপি করা, পেস্ট করা। এই কাজটা শেষ হতে হতে দুই ঘণ্টা পার হয়ে যেত। একটা অটোমেশনের পর সেই কাজ নিজে থেকে হয়।","author":{"@type":"Person","name":"Md. Masum Billah"},"datePublished":"2026-12-06","mainEntityOfPage":"https://itsmebillah.github.io/bangla/posts/pachta-sheet-report-automation.html","inLanguage":"bn"}</script>
 </head>
 <body>
+<div class="pull-cord" id="pullCord" data-theme-color-light="#fbfcfc" data-theme-color-dark="#12181d">
+  <canvas class="pull-cord-canvas" id="pullCordCanvas" width="180" height="220" aria-hidden="true"></canvas>
+  <button class="pull-cord-knob" id="pullCordKnob" type="button" aria-label="দিন ও রাতের মাঝে বদলান। টান দিন।" aria-pressed="false"></button>
+</div>
 <header>
   <div class="wrap">
     <h1><a href="../index.html">মো. মাসুম বিল্লাহ</a></h1>
@@ -115,5 +124,6 @@
     </p>
   </div>
 </footer>
+<script src="/assets/pull-cord/pull-cord.js" defer></script>
 </body>
 </html>
