@@ -142,7 +142,7 @@
         }
 
         function initializePublicTheme() {
-            const storageKey = 'portfolio-public-theme';
+            const storageKey = 'masumTheme';
             const root = document.documentElement;
             const controls = [...document.querySelectorAll('[data-public-theme-select]')];
             const media = window.matchMedia('(prefers-color-scheme: dark)');
@@ -161,9 +161,9 @@
 
             const applyPreference = (preference, persist = true) => {
                 const next = allowed.has(preference) ? preference : 'system';
+                const resolved = next === 'system' ? (media.matches ? 'dark' : 'light') : next;
                 root.dataset.themePreference = next;
-                if (next === 'system') delete root.dataset.theme;
-                else root.dataset.theme = next;
+                root.dataset.theme = resolved;
                 controls.forEach(control => { control.value = next; });
                 updateBrowserChrome(next);
                 if (persist) {
@@ -175,7 +175,7 @@
                 control.addEventListener('change', event => applyPreference(event.target.value));
             });
             const onSystemThemeChange = () => {
-                if (getPreference() === 'system') updateBrowserChrome('system');
+                if (getPreference() === 'system') applyPreference('system', false);
             };
             if (typeof media.addEventListener === 'function') media.addEventListener('change', onSystemThemeChange);
             else if (typeof media.addListener === 'function') media.addListener(onSystemThemeChange);
