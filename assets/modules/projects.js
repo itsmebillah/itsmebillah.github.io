@@ -58,14 +58,24 @@
             );
             const featured = ordered.filter(isFeatured);
             const others = ordered.filter(project => !isFeatured(project));
+            // Local preview images for projects whose source data has an
+            // empty image field (or only a generic OpenGraph card). Keyed by a
+            // slug of the project title.
+            const localProjectImages = {
+                sales_report_reminder: '/assets/images/sales-report-reminder.png'
+            };
+            const projectImageKey = value => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
             const projectImage = (project, classes, width, height) => {
                 const name = escapeHtml(displayProjectName(projectValue(project, 'title', 'Name')));
                 const rawImage = String(projectValue(project, 'image', 'Image') || '');
                 // GitHub's default OpenGraph card (opengraph.githubassets.com)
                 // is not a project screenshot; showing it misrepresents the
                 // project, so treat it as "no image" and show the fallback.
-                const image = /opengraph\.githubassets\.com/i.test(rawImage)
-                    ? ''
+                const imageKey = projectImageKey(projectValue(project, 'title', 'Name'));
+                // Empty source image (or only a generic OpenGraph card) falls
+                // back to a known local preview when one exists for the project.
+                const image = (!rawImage || /opengraph\.githubassets\.com/i.test(rawImage))
+                    ? (localProjectImages[imageKey] || '')
                     : sanitizeUrl(rawImage, { image: true, allowImageData: true });
                 const alt = escapeHtml(projectValue(project, 'imageAlt') || `${projectValue(project, 'title', 'Name')} project preview`);
                 if (!image) return `<div class="${classes} project-image-fallback border border-white/10 bg-white/5 flex items-center justify-center text-gray-500 text-xs">Project preview unavailable</div>`;

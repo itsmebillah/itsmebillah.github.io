@@ -54,7 +54,7 @@
                 --shadow: rgba(0, 0, 0, 0.35);
             }
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Noto Sans Bengali', sans-serif; }
         .fa-icon { width: 1em; height: 1em; display: inline-block; overflow: visible; vertical-align: -0.125em; fill: currentColor; flex-shrink: 0; }
         body { background: linear-gradient(135deg, var(--page-start) 0%, var(--page-end) 100%); color: var(--text-primary); overflow-x: hidden; transition: background 0.25s ease, color 0.25s ease; }
         ::-webkit-scrollbar { width: 8px; }
@@ -66,13 +66,23 @@
            overlay sits on a dark gradient, so light-mode body text color
            (near-black) would be unreadable on it. These rules do not depend
            on Tailwind's runtime class generation. */
-        .cert-overlay h3 { color: #ffffff; }
-        .cert-overlay p { color: rgba(255, 255, 255, 0.85); }
+        .cert-overlay h3 { color: #ffffff !important; }
+        .cert-overlay p { color: rgba(255, 255, 255, 0.85) !important; }
         /* Navbar links: keep a clear, high-contrast hover/focus state in
            both themes (previously the hover state could look dark/blurry
            against the glass background in dark mode). */
         nav a[data-feature-nav] { border-radius: 0.6rem; padding: 0.35rem 0.55rem; }
         nav a[data-feature-nav]:hover, nav a[data-feature-nav]:focus-visible { color: #ffffff; background: rgba(255, 107, 53, 0.16); outline: none; }
+        /* Bengali nav label needs a Bengali-capable font (Inter has no Bengali glyphs). */
+        nav a[href="/bangla/"] { font-family: 'Noto Sans Bengali', 'Inter', sans-serif; }
+        /* Blog top navbar (blog index + article pages): fixed, glass, theme-aware. */
+        .blog-topnav { position: fixed; top: 0; left: 0; right: 0; z-index: 40; background: var(--surface); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line-soft); }
+        .blog-topnav-inner { width: min(100%, 1120px); margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+        .blog-topnav-brand { font-size: 1.15rem; font-weight: 800; text-decoration: none; }
+        .blog-topnav-links { display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; }
+        .blog-topnav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.85rem; font-weight: 500; padding: 0.4rem 0.65rem; border-radius: 0.6rem; transition: color .2s, background .2s; }
+        .blog-topnav-links a:hover, .blog-topnav-links a:focus-visible { color: #ffffff; background: rgba(255, 107, 53, 0.16); outline: none; }
+        @media (max-width: 640px) { .blog-topnav-brand { font-size: 1rem; } .blog-topnav-links a { padding: 0.35rem 0.45rem; font-size: 0.8rem; } }
         nav a[data-feature-nav].active { color: #ffffff; background: rgba(255, 107, 53, 0.22); }
         /* Image loading placeholder: a dark gradient instead of a flat
            grey/white box, so lazy-loaded thumbnails do not flash as an

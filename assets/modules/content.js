@@ -29,27 +29,34 @@ function applyPortfolioContent(payload) {
 
     const footer = document.getElementById('portfolioFooter');
     if (footer) {
-        // Copyright line plus quick social links (the footer used to be a
-        // bare name/year). Social URLs come from the profile when present,
-        // with the known profile URLs as fallback. A configured footer_text
-        // (if the Sheet provides one) still wins over the built footer.
+        // Always render the full footer: copyright + navigation links +
+        // social links. A configured footer_text (if the Sheet provides one)
+        // is used as the tagline line inside the footer, not as the whole
+        // footer (previously it replaced everything with just the tagline).
         const configured = readObjProp(config, 'footer_text');
-        if (configured) {
-            footer.textContent = configured;
-        } else {
-            const name = readObjProp(profile, 'Name') || 'Md. Masum Billah';
-            const year = new Date().getFullYear();
-            const linkedIn = sanitizeUrl(readObjProp(profile, 'LinkedIn')) || 'https://www.linkedin.com/in/itsmebillah';
-            const github = sanitizeUrl(readObjProp(profile, 'GitHub')) || 'https://github.com/itsmebillah';
-            const medium = sanitizeUrl(readObjProp(profile, 'Medium')) || 'https://medium.com/@itsmebillah';
-            footer.innerHTML = `
-                <div>&copy; ${year} ${escapeHtml(name)}. All rights reserved. &middot; Turning data into intelligence.</div>
-                <div class="mt-3 flex items-center justify-center gap-5 text-base">
-                    <a href="${escapeHtml(linkedIn)}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition" aria-label="LinkedIn profile"><i class="fab fa-linkedin"></i></a>
-                    <a href="${escapeHtml(github)}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition" aria-label="GitHub profile"><i class="fab fa-github"></i></a>
-                    <a href="${escapeHtml(medium)}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition" aria-label="Medium profile"><i class="fab fa-medium"></i></a>
-                </div>`;
-        }
+        const tagline = configured || 'Turning data into intelligence.';
+        const name = readObjProp(profile, 'Name') || 'Md. Masum Billah';
+        const year = new Date().getFullYear();
+        const linkedIn = sanitizeUrl(readObjProp(profile, 'LinkedIn')) || 'https://www.linkedin.com/in/itsmebillah';
+        const github = sanitizeUrl(readObjProp(profile, 'GitHub')) || 'https://github.com/itsmebillah';
+        const medium = sanitizeUrl(readObjProp(profile, 'Medium')) || 'https://medium.com/@itsmebillah';
+        footer.innerHTML = `
+            <div>&copy; ${year} ${escapeHtml(name)}. All rights reserved. &middot; ${escapeHtml(tagline)}</div>
+            <div class="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
+                <a href="#home" class="text-gray-400 hover:text-white transition">Home</a>
+                <a href="#about" class="text-gray-400 hover:text-white transition">About</a>
+                <a href="#skills" class="text-gray-400 hover:text-white transition">Skills</a>
+                <a href="#projects" class="text-gray-400 hover:text-white transition">Projects</a>
+                <a href="#certificates" class="text-gray-400 hover:text-white transition">Certifications</a>
+                <a href="#blogs" class="text-gray-400 hover:text-white transition">Case Studies</a>
+                <a href="#experience" class="text-gray-400 hover:text-white transition">Experience</a>
+                <a href="#contact" class="text-gray-400 hover:text-white transition">Contact</a>
+            </div>
+            <div class="mt-3 flex items-center justify-center gap-5 text-base">
+                <a href="${escapeHtml(linkedIn)}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition" aria-label="LinkedIn profile"><i class="fab fa-linkedin"></i></a>
+                <a href="${escapeHtml(github)}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition" aria-label="GitHub profile"><i class="fab fa-github"></i></a>
+                <a href="${escapeHtml(medium)}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition" aria-label="Medium profile"><i class="fab fa-medium"></i></a>
+            </div>`;
     }
 
     if (typeof applySEOConfig === 'function') applySEOConfig(buildPortfolioSEO(profile, config, payload.skills || []));
