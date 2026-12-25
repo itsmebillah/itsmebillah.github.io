@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://itsmebillah.github.io/bangla/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://itsmebillah.github.io/bangla/about.html</loc>
@@ -15,6 +15,30 @@
   <url>
     <loc>https://itsmebillah.github.io/bangla/privacy-policy.html</loc>
     <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://itsmebillah.github.io/bangla/posts/attention-is-scattered.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://itsmebillah.github.io/bangla/posts/saying-yes-to-everyone.html</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://itsmebillah.github.io/bangla/posts/save-first-spend-later.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://itsmebillah.github.io/bangla/posts/stale-dashboard-data.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://itsmebillah.github.io/bangla/posts/customer-groups-case-when.html</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://itsmebillah.github.io/bangla/posts/flash-fill-names.html</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://itsmebillah.github.io/bangla/posts/branch-name-mess.html</loc>
