@@ -160,7 +160,7 @@
             const canonical = sanitizeUrl(value(config, 'canonical_url')) || SEO_CONFIG.canonical;
             const image = sanitizeUrl(value(config, 'og_image') || value(profile, 'ProfilePic'), { image: true }) || SEO_CONFIG.image;
             const siteName = value(config, 'site_name') || value(config, 'name') || (name ? `${name} Portfolio` : SEO_CONFIG.og.siteName);
-            const pageTitle = value(config, 'site_title') || [name, title].filter(Boolean).join(' | ') || SEO_CONFIG.title;
+            const pageTitle = SEO_CONFIG.title;
             const description = value(config, 'meta_description') || bio || SEO_CONFIG.description;
             const socialLinks = ['GitHub', 'LinkedIn', 'Facebook', 'WhatsApp']
                 .map(key => sanitizeUrl(value(profile, key)))
